@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>英文法・語法 小テスト演習</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F7F6F1; --ink:#1B2A4A; --ink-soft:#5A6478;
+  --red:#D7301F; --red-soft:#FBEAE7; --line:#C9CBD1;
+  --highlight:#FFE9A8; --white:#FFFFFF; --ok:#1E7A46;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:"Zen Kaku Gothic New",sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+.serif{font-family:"Shippori Mincho",serif}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px 80px}
+
+header.cover{border-bottom:3px double var(--ink);padding:36px 0 22px;margin-bottom:24px}
+.cover .kicker{display:flex;justify-content:space-between;align-items:baseline;font-size:.75rem;letter-spacing:.12em;color:var(--ink-soft);border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:20px}
+.cover h1{font-family:"Shippori Mincho",serif;font-weight:800;font-size:clamp(1.7rem,5.5vw,2.4rem);letter-spacing:.08em;line-height:1.3}
+.cover h1 .en{display:block;font-size:.78rem;font-weight:500;letter-spacing:.28em;color:var(--red);margin-top:6px;font-family:"Zen Kaku Gothic New",sans-serif}
+.notice{margin-top:16px;font-size:.78rem;color:var(--ink-soft);border-left:3px solid var(--line);padding-left:12px}
+
+/* home */
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px}
+.modebtn{background:var(--ink);color:var(--paper);border:none;border-radius:2px;padding:16px 14px;font-family:inherit;font-size:.95rem;font-weight:700;cursor:pointer;text-align:left;letter-spacing:.05em}
+.modebtn small{display:block;font-weight:400;font-size:.72rem;color:#B9C0D0;margin-top:2px}
+.modebtn:hover{background:#2A3C63}
+.modebtn:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.modebtn.review{background:var(--red)}
+.modebtn.review:hover{background:#B8281A}
+.modebtn:disabled{opacity:.4;cursor:default}
+.sectionh{font-family:"Shippori Mincho",serif;font-weight:700;font-size:.95rem;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:baseline}
+.sectionh small{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:400;font-size:.72rem;color:var(--ink-soft)}
+.units{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:560px){.units{grid-template-columns:1fr}.modes{grid-template-columns:1fr}}
+.unit{background:var(--white);border:1px solid var(--line);border-radius:2px;padding:12px 14px;cursor:pointer;text-align:left;font-family:inherit;color:var(--ink);transition:border-color .12s}
+.unit:hover{border-color:var(--ink)}
+.unit:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.unit .row1{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.unit .num{font-family:"Shippori Mincho",serif;font-size:.72rem;font-weight:700;color:var(--red);white-space:nowrap}
+.unit b{font-size:.95rem}
+.unit .cnt{font-size:.7rem;color:var(--ink-soft);white-space:nowrap}
+.bar{height:5px;background:#E7E6E0;border-radius:2px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--red);border-radius:2px;transition:width .3s}
+.unit .pct{font-size:.68rem;color:var(--ink-soft);margin-top:3px}
+
+/* quiz */
+.qhead{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:18px}
+.qhead .cat{font-family:"Shippori Mincho",serif;font-weight:700;font-size:1.02rem}
+.qhead .prog{font-size:.8rem;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.qnum{font-family:"Shippori Mincho",serif;font-weight:700;color:var(--red);font-size:.88rem;margin-bottom:8px;letter-spacing:.05em}
+.stem{background:var(--white);border:1px solid var(--line);border-radius:2px;padding:18px 20px;font-size:1.04rem;line-height:1.9;margin-bottom:16px}
+.stem .blank{display:inline-block;min-width:5.5em;border-bottom:2px solid var(--ink);text-align:center;color:var(--red);font-weight:700}
+.stem .ja{display:block;margin-top:8px;font-size:.82rem;color:var(--ink-soft)}
+.choices{display:grid;gap:8px;margin-bottom:16px}
+.choice{display:flex;gap:12px;align-items:center;text-align:left;width:100%;background:var(--white);border:1px solid var(--line);border-radius:2px;padding:12px 14px;cursor:pointer;font-family:inherit;font-size:1rem;color:var(--ink);transition:border-color .12s}
+.choice:hover:not(:disabled){border-color:var(--ink)}
+.choice:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.choice:disabled{cursor:default}
+.choice .mark{font-family:"Shippori Mincho",serif;font-weight:700;font-size:.85rem;color:var(--ink-soft);width:1.6em;flex-shrink:0}
+.choice.correct{border-color:var(--red);background:var(--red-soft)}
+.choice.correct .mark{color:var(--red)}
+.choice.wrongpick{border-color:var(--ink);background:#EEEFF2;opacity:.85}
+.choice.dim{opacity:.45}
+
+/* sort question */
+.sortarea{margin-bottom:16px}
+.slot{min-height:56px;background:var(--white);border:1px dashed var(--ink-soft);border-radius:2px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.slot.done{border-style:solid;border-color:var(--red)}
+.pool{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--white);border:1px solid var(--line);border-radius:2px;padding:7px 12px;font-family:inherit;font-size:.98rem;color:var(--ink);cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.slot .chip{background:var(--highlight);border-color:#D9C46A}
+.sortops{display:flex;gap:8px;margin-top:10px}
+
+.grade{position:relative;height:0}
+.grade svg{position:absolute;right:6px;top:-180px;width:104px;height:104px;pointer-events:none;z-index:2}
+.grade .stroke{fill:none;stroke:var(--red);stroke-width:7;stroke-linecap:round;stroke-dasharray:400;stroke-dashoffset:400;animation:draw .45s ease-out forwards;opacity:.85}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.grade .stroke{animation:none;stroke-dashoffset:0}}
+
+.kaisetsu{border:1px solid var(--red);border-radius:2px;background:var(--white);padding:15px 18px;margin-bottom:16px;font-size:.92rem}
+.kaisetsu .label{font-family:"Shippori Mincho",serif;font-weight:700;color:var(--red);font-size:.78rem;letter-spacing:.15em;display:block;margin-bottom:5px}
+.kaisetsu .ans{font-weight:700}
+.kaisetsu mark{background:var(--highlight);padding:0 3px}
+.nextbar{display:flex;gap:10px}
+button.primary{flex:1;background:var(--ink);color:var(--paper);border:none;border-radius:2px;padding:14px;font-family:inherit;font-size:1rem;font-weight:700;cursor:pointer;letter-spacing:.1em}
+button.primary:hover{background:#2A3C63}
+button.primary:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+button.ghost{background:none;border:1px solid var(--line);border-radius:2px;color:var(--ink-soft);padding:12px 16px;font-family:inherit;font-size:.88rem;cursor:pointer}
+button.ghost:hover{border-color:var(--ink);color:var(--ink)}
+button.ghost:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+
+/* result */
+.result{text-align:center;border:2px solid var(--ink);background:var(--white);border-radius:2px;padding:32px 20px;margin-bottom:18px}
+.result .score{font-family:"Shippori Mincho",serif;font-weight:800;font-size:3rem;color:var(--red);line-height:1.2}
+.result .score small{font-size:1.1rem;color:var(--ink)}
+.result .msg{margin-top:6px;font-size:.9rem;color:var(--ink-soft)}
+.wronglist{margin-bottom:18px}
+.wronglist h3{font-family:"Shippori Mincho",serif;font-size:.95rem;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:10px}
+.wronglist .item{font-size:.85rem;padding:10px 12px;background:var(--white);border:1px solid var(--line);border-radius:2px;margin-bottom:6px}
+.wronglist .item b{color:var(--red)}
+.hidden{display:none}
+.storenote{font-size:.7rem;color:var(--ink-soft);margin-top:10px;text-align:center}
+footer{margin-top:44px;border-top:1px solid var(--line);padding-top:14px;font-size:.72rem;color:var(--ink-soft);text-align:center;letter-spacing:.05em}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="cover">
+  <div class="kicker serif"><span>大学入試対策</span><span id="today"></span></div>
+  <h1>英文法・語法 小テスト演習
+    <span class="en">GRAMMAR &amp; USAGE — DAILY QUIZ DRILL</span>
+  </h1>
+  <p class="notice">全16単元。4択+整序で構成。単元を選ぶと小テスト(最大10問)が始まる。成績と間違えた問題はこの端末に自動保存され、習熟度バーに反映される。</p>
+</header>
+
+<main id="home">
+  <div class="modes">
+    <button class="modebtn" id="btnJitsuryoku" type="button">実力テスト<small>全単元から15問ランダム出題</small></button>
+    <button class="modebtn review" id="btnFukushu" type="button">弱点復習<small id="fukushuCnt">間違えた問題 0問</small></button>
+  </div>
+  <div class="sectionh"><span>単元別 小テスト</span><small>バー=習熟度(一度でも正解した問題の割合)</small></div>
+  <div class="units" id="unitList"></div>
+  <div class="storenote" id="storeNote"></div>
+</main>
+
+<main id="quiz" class="hidden">
+  <div class="qhead"><span class="cat" id="quizCat"></span><span class="prog" id="quizProg"></span></div>
+  <div class="qnum" id="qNum"></div>
+  <div class="stem" id="qStem"></div>
+  <div class="choices" id="qChoices"></div>
+  <div class="sortarea hidden" id="sortArea">
+    <div class="slot" id="sortSlot" aria-label="並べた語順"></div>
+    <div class="pool" id="sortPool"></div>
+    <div class="sortops">
+      <button class="ghost" id="sortReset" type="button">やり直す</button>
+      <button class="primary" id="sortCheck" type="button">答え合わせ</button>
+    </div>
+  </div>
+  <div class="grade" id="gradeMark"></div>
+  <div class="kaisetsu hidden" id="qKaisetsu"></div>
+  <div class="nextbar">
+    <button class="ghost" id="btnQuit" type="button">中断して戻る</button>
+    <button class="primary hidden" id="btnNext" type="button">次の問題へ</button>
+  </div>
+</main>
+
+<main id="resultView" class="hidden">
+  <div class="result">
+    <div class="score serif"><span id="scoreNum"></span><small> / <span id="scoreTotal"></span> 問</small></div>
+    <div class="msg" id="scoreMsg"></div>
+  </div>
+  <div class="wronglist hidden" id="wrongList">
+    <h3 class="serif">✎ 間違えた問題</h3>
+    <div id="wrongItems"></div>
+  </div>
+  <div class="nextbar">
+    <button class="ghost" id="btnHome" type="button">単元選択へ戻る</button>
+    <button class="primary hidden" id="btnRetryWrong" type="button">間違えた問題をすぐ復習</button>
+  </div>
+</main>
+
+<footer>英文法・語法 小テスト演習 v2 — 全<span id="totalQ"></span>問収録</footer>
+</div>
+
+<script>
+/* ============ QUESTION BANK ============
+   4択: {q, ja, c:[4], a, k}
+   整序: {t:"s", ja, ans:[語順], k}   (表示時にシャッフル)      */
+const BANK = {
+  tense:{name:"時制",qs:[
+    {q:"By the time you get to the station, the train ___ .",ja:"駅に着く頃には電車は出発してしまっているだろう。",c:["will leave","will have left","has left","had left"],a:1,k:"by the time 〜は<mark>未来のある時点までの完了</mark>=未来完了 will have left。"},
+    {q:"I'll call you as soon as he ___ back.",ja:"彼が戻り次第、電話します。",c:["will come","comes","came","will have come"],a:1,k:"<mark>時・条件の副詞節では未来でも現在形</mark>。will は使わない。"},
+    {q:"This is the first time I ___ Kyoto.",ja:"京都を訪れるのはこれが初めてだ。",c:["visit","visited","have visited","had visited"],a:2,k:"This is the first time + <mark>現在完了</mark>が定型(現在までの経験)。"},
+    {q:"He told me that he ___ the movie twice before.",ja:"彼は以前その映画を2回見たことがあると言った。",c:["sees","has seen","had seen","would see"],a:2,k:"過去(told)よりさらに前=<mark>過去完了(大過去)</mark> had seen。"},
+    {q:"It ___ raining since last night.",ja:"昨夜からずっと雨が降っている。",c:["is","was","has been","had been"],a:2,k:"since 〜は<mark>現在完了進行形</mark>と好相性。継続を表す。"},
+    {q:"I ___ my homework when my mother came home.",ja:"母が帰宅したとき、宿題をしていた。",c:["do","am doing","was doing","have done"],a:2,k:"過去のある時点で<mark>進行中</mark>の動作=過去進行形。"},
+    {q:"Look at those dark clouds. It ___ soon.",ja:"あの黒い雲を見て。もうすぐ雨が降りそうだ。",c:["rains","is going to rain","has rained","will have rained"],a:1,k:"目の前の<mark>兆候に基づく予測</mark>は be going to。単なる予測の will と区別。"},
+    {q:"I ___ him since we graduated from high school.",ja:"高校を卒業して以来、彼に会っていない。",c:["don't see","didn't see","haven't seen","hadn't seen"],a:2,k:"since + 過去の起点 → 現在まで=<mark>現在完了</mark> haven't seen。"},
+    {q:"When I got home, my family ___ dinner.",ja:"帰宅したとき、家族は夕食を終えてしまっていた。",c:["has finished","had already finished","finishes","will finish"],a:1,k:"過去の時点(got home)より前に完了=<mark>過去完了</mark>。"},
+    {q:"He ___ for this company for ten years next April.",ja:"来年の4月で彼はこの会社に10年勤めることになる。",c:["works","is working","will have worked","has worked"],a:2,k:"<mark>未来のある時点までの継続</mark>=未来完了 will have worked。"},
+    {q:"Water ___ at 100 degrees Celsius.",ja:"水は摂氏100度で沸騰する。",c:["boils","is boiling","boiled","has boiled"],a:0,k:"<mark>不変の真理・一般的事実は現在形</mark>。"},
+    {q:"We ___ dinner with the Smiths tomorrow evening.",ja:"明日の晩、スミス夫妻と食事をすることになっている。",c:["have had","are having","had","will have had"],a:1,k:"<mark>確定した近い未来の予定</mark>は現在進行形で表せる。"},
+    {q:"He ___ his key, so he can't enter the room.",ja:"彼は鍵をなくしてしまったので、部屋に入れない。",c:["lost","has lost","had lost","loses"],a:1,k:"現在に結果が残る=<mark>現在完了(結果用法)</mark>。lost だと今の状態と切り離される。"},
+    {q:"She ___ to London. She isn't here now.",ja:"彼女はロンドンへ行ってしまった。今ここにいない。",c:["has been","has gone","went to be","had gone"],a:1,k:"<mark>have gone to</mark>=行ってしまった(不在)/ have been to=行ったことがある(経験)。"},
+    {q:"This time tomorrow, I ___ over the Pacific Ocean.",ja:"明日の今頃、私は太平洋の上を飛んでいるだろう。",c:["fly","will be flying","will have flown","am flying"],a:1,k:"未来のある時点で進行中=<mark>未来進行形 will be doing</mark>。"},
+    {q:"It is three years ___ he moved to Osaka.",ja:"彼が大阪に引っ越して3年になる。",c:["since","before","when","that"],a:0,k:"<mark>It is [has been] + 期間 + since + 過去形</mark>。= 期間 + have passed since 〜。"},
+    {q:"When ___ you finish your homework?",ja:"いつ宿題を終えたのですか。",c:["did","have","had","will have"],a:0,k:"<mark>when は現在完了と併用不可</mark>(明確な過去の時点を尋ねるため)。過去形 did を使う。"},
+    {q:"Hurry up! The concert is ___ to begin.",ja:"急いで!コンサートが今にも始まるところだ。",c:["about","going","willing","near"],a:0,k:"<mark>be about to do</mark>=「まさに〜しようとしている」。be going to より切迫した直前の未来。"},
+    {q:"The train ___ at 8:00 tomorrow morning.",ja:"その列車は明朝8時に出発する。",c:["leaves","will have left","has left","had left"],a:0,k:"<mark>発着・往来を表す動詞</mark>(leave, arrive, start 等)は確定した予定なら現在形で未来を表せる。"},
+    {q:"If it ___ tomorrow, the game will be canceled.",ja:"明日雨なら、試合は中止になる。",c:["rains","will rain","rained","has rained"],a:0,k:"<mark>条件の副詞節では未来でも現在形</mark>。if 節の中に will は置かない。"},
+    {q:"I ___ here since 2010.",ja:"私は2010年からここに住んでいる。",c:["have lived","live","lived","am living"],a:0,k:"since + 起点=<mark>現在完了</mark>(継続)。"},
+    {q:"He said he ___ tired.",ja:"彼は疲れていると言った。",c:["was","is","has been","will be"],a:0,k:"主節が過去→従属節も過去に(<mark>時制の一致</mark>)。"},
+    {q:"When I was young, I ___ to the sea every summer.",ja:"若い頃、毎年夏に海へ行ったものだ。",c:["used to go","was going","have gone","go"],a:0,k:"過去の習慣は <mark>used to do</mark> / would (often) do。"},
+    {q:"How long ___ you been studying English?",ja:"どのくらい英語を勉強しているのですか。",c:["have","did","are","do"],a:0,k:"how long + <mark>現在完了進行形</mark>(継続の期間)。"},
+    {t:"s",ja:"彼女が日本に来て10年になる。",ans:["Ten","years","have","passed","since","she","came","to","Japan."],k:"<mark>年数 + have passed since + 過去形</mark>。= It has been ten years since 〜 と書き換え可。"},
+  ]},
+  passive:{name:"態(受動態)",qs:[
+    {q:"A new bridge ___ when I visited the town last year.",ja:"昨年その町を訪れたとき、新しい橋が建設中だった。",c:["built","was built","was being built","has been built"],a:2,k:"「建設<mark>されている最中</mark>だった」=<mark>進行形の受動態</mark> was being built。"},
+    {q:"He is said ___ very rich when he was young.",ja:"彼は若い頃とても金持ちだったと言われている。",c:["to be","to have been","being","that he is"],a:1,k:"言われている(現在)より前の内容=<mark>完了不定詞 to have been</mark>。"},
+    {q:"The top of the mountain is covered ___ snow.",ja:"山頂は雪で覆われている。",c:["by","with","in","of"],a:1,k:"be covered <mark>with</mark> 〜。by 以外の前置詞を取る受動態(be known to, be filled with 等)は頻出。"},
+    {q:"I was spoken ___ by a stranger on the street.",ja:"通りで見知らぬ人に話しかけられた。",c:["to","at","with","for"],a:0,k:"speak to 〜(群動詞)の受動態は<mark>前置詞ごと</mark> be spoken to by 〜。"},
+    {q:"She was made ___ the room by her mother.",ja:"彼女は母親に部屋を掃除させられた。",c:["clean","to clean","cleaning","cleaned"],a:1,k:"使役 make O do の受動態では<mark>to 不定詞が復活</mark>:be made to do。"},
+    {q:"His proposal was laughed ___ by everyone.",ja:"彼の提案はみんなに笑われた。",c:["at","to","on","of"],a:0,k:"laugh at 〜の受動態も<mark>前置詞 at を残す</mark>:be laughed at by 〜。"},
+    {q:"What language ___ in Brazil?",ja:"ブラジルでは何語が話されていますか。",c:["speaks","is speaking","is spoken","does speak"],a:2,k:"「話<mark>されて</mark>いる」=受動態 is spoken。疑問詞が主語の受動態の基本形。"},
+    {q:"He got ___ in the traffic accident.",ja:"彼は交通事故でけがをした。",c:["injure","injuring","injured","to injure"],a:2,k:"<mark>get + 過去分詞</mark>=「〜される」(動作・変化を強調する受動)。get hurt / get caught も同型。"},
+    {q:"The baby was taken care ___ by her grandmother.",ja:"その赤ん坊は祖母に世話をされた。",c:["of","for","to","with"],a:0,k:"take care of の受動態も<mark>前置詞 of を残す</mark>:be taken care of by 〜。"},
+    {q:"She was seen ___ the building late at night.",ja:"彼女は夜遅くその建物に入るのを目撃された。",c:["enter","to enter","entered","entrance"],a:1,k:"知覚動詞 see O do の受動態では<mark>to 不定詞が復活</mark>:be seen to do。"},
+    {q:"Kyoto is known ___ many foreign tourists.",ja:"京都は多くの外国人観光客に知られている。",c:["by","to","for","as"],a:1,k:"be known <mark>to</mark> 〜=「〜に知られている」。be known for=「〜で有名」、be known as=「〜として知られる」。"},
+    {q:"Mt. Fuji ___ from here on a clear day.",ja:"晴れた日にはここから富士山が見える。",c:["can see","can be seen","is seeing","sees"],a:1,k:"主語 Mt. Fuji は「見<mark>られる</mark>」側=<mark>助動詞 + be + 過去分詞</mark>。"},
+    {q:"This desk is made ___ wood.",ja:"この机は木でできている。",c:["of","from","by","in"],a:0,k:"材料が見て分かる=<mark>be made of</mark> / 原料が変化している(ワイン等)= be made from。"},
+    {q:"She has been interested ___ ancient history since childhood.",ja:"彼女は子どもの頃から古代史に興味がある。",c:["in","with","at","by"],a:0,k:"<mark>be interested in 〜</mark>。感情の受動態は by 以外の前置詞を取るものが多い。"},
+    {q:"We were very surprised ___ the news of his marriage.",ja:"彼の結婚の知らせにとても驚いた。",c:["at","with","in","on"],a:0,k:"<mark>be surprised at 〜</mark>=「〜に驚く」。be satisfied with / be pleased with とセットで整理。"},
+    {q:"A gold watch ___ to him as a prize.",ja:"賞品として金の腕時計が彼に贈られた。",c:["gave","was given","was giving","has given"],a:1,k:"give A B(第4文型)の<mark>物を主語にした受動態</mark>:B is given to A。"},
+    {q:"It ___ that the castle was built about 400 years ago.",ja:"その城は約400年前に建てられたと言われている。",c:["is said","says","is saying","said"],a:0,k:"<mark>It is said that 〜</mark>=「〜と言われている」。= The castle is said to have been built 〜。"},
+    {q:"We were caught ___ a shower on our way home.",ja:"帰り道ににわか雨にあった。",c:["in","by","at","with"],a:0,k:"<mark>be caught in 〜</mark>=「(雨など)にあう」。受動態の慣用表現。"},
+    {q:"He was born ___ a wealthy family.",ja:"彼は裕福な家庭に生まれた。",c:["into","from","by","of"],a:0,k:"<mark>be born into a family</mark>=「〜な家庭に生まれる」。born の後の前置詞に注意。"},
+    {q:"The mountain was covered ___ snow.",ja:"その山は雪で覆われていた。",c:["with","by","in","of"],a:0,k:"<mark>be covered with 〜</mark>=「〜で覆われている」。"},
+    {q:"I was satisfied ___ the result.",ja:"私はその結果に満足した。",c:["with","at","by","to"],a:0,k:"<mark>be satisfied with 〜</mark>=「〜に満足する」。感情の受動態は by 以外が多い。"},
+    {q:"He is known ___ everyone in this town.",ja:"彼はこの町の誰もに知られている。",c:["to","by","for","as"],a:0,k:"<mark>be known to 〜</mark>=「〜に知られている」。"},
+    {q:"The bottle was filled ___ water.",ja:"そのびんは水で満たされていた。",c:["with","of","by","in"],a:0,k:"<mark>be filled with 〜</mark>=「〜で満たされている」。"},
+    {q:"I was surprised ___ his sudden visit.",ja:"彼の突然の訪問に驚いた。",c:["at","with","for","of"],a:0,k:"<mark>be surprised at 〜</mark>=「〜に驚く」。"},
+    {t:"s",ja:"この寺は約500年前に建てられた。",ans:["This","temple","was","built","about","five","hundred","years","ago."],k:"受動態の基本形 <mark>be + 過去分詞</mark> + 過去を表す語句。"},
+  ]},
+  auxiliary:{name:"助動詞",qs:[
+    {q:"He ___ have seen me yesterday. I was in Tokyo then.",ja:"彼が昨日私を見たはずがない。私はそのとき東京にいた。",c:["must","cannot","should","may"],a:1,k:"<mark>cannot have + 過去分詞</mark>=「〜したはずがない」。must have done=「〜したに違いない」と対で覚える。"},
+    {q:"You ___ have told me earlier. Now it's too late.",ja:"もっと早く言ってくれればよかったのに。",c:["should","cannot","need","must"],a:0,k:"<mark>should have + 過去分詞</mark>=「〜すべきだったのに(しなかった)」。非難・後悔。"},
+    {q:"You ___ be too careful when driving.",ja:"運転するときはいくら注意してもしすぎることはない。",c:["may not","cannot","must not","need not"],a:1,k:"<mark>cannot 〜 too …</mark>=「いくら〜してもしすぎることはない」。"},
+    {q:"There ___ be a big tree in front of the school.",ja:"昔、学校の前に大きな木があったものだ。",c:["would","used to","should","might"],a:1,k:"<mark>used to</mark>=過去の状態・習慣(今は違う)。<mark>would</mark> は過去の習慣的動作のみで状態には使えない。"},
+    {q:"You ___ well be proud of your son.",ja:"あなたが息子さんを誇りに思うのももっともだ。",c:["may","must","cannot","should"],a:0,k:"<mark>may well do</mark>=「〜するのももっともだ」。may as well do=「〜した方がよい」と区別。"},
+    {q:"You ___ have hurried. The meeting was canceled.",ja:"急ぐ必要はなかったのに。会議は中止になった。",c:["must not","should","need not","cannot"],a:2,k:"<mark>need not have + 過去分詞</mark>=「〜する必要はなかったのに(してしまった)」。"},
+    {q:"You ___ smoke here. It's against the rules.",ja:"ここでタバコを吸ってはいけません。規則違反です。",c:["don't have to","must not","need not","may"],a:1,k:"<mark>must not=禁止</mark>「〜してはいけない」/ don't have to=不要「〜しなくてよい」。"},
+    {q:"You ought ___ your parents' advice.",ja:"両親の助言に従うべきだ。",c:["follow","to follow","following","followed"],a:1,k:"<mark>ought to do</mark> = should do。否定は ought not to do。"},
+    {q:"It's raining, so I ___ as well stay home.",ja:"雨だから、家にいた方がよさそうだ。",c:["may","can","must","should"],a:0,k:"<mark>may as well do</mark>=「〜した方がよい」。may well do=「〜するのももっともだ」と区別。"},
+    {q:"He ___ be over sixty. He looks so young.",ja:"彼が60歳を超えているはずがない。とても若く見える。",c:["cannot","must","shall","will"],a:0,k:"<mark>cannot=「〜のはずがない」</mark>(現在の推量の否定)。must=「〜に違いない」と対。"},
+    {q:"When she was a child, she ___ often sit by the window for hours.",ja:"子どもの頃、彼女はよく窓辺に何時間も座っていたものだ。",c:["would","used to be","should","must"],a:0,k:"<mark>would (often)</mark>=過去の習慣的「動作」。状態(There used to be 〜等)には would 不可。"},
+    {q:"You ___ better not go out in this storm.",ja:"この嵐の中、外出しない方がいい。",c:["would","should","had","have"],a:2,k:"<mark>had better + 原形</mark>。否定は <mark>had better not do</mark> の語順に注意。"},
+    {q:"\"Must I finish this today?\" \"No, you ___ .\"",ja:"「今日中に終えなければなりませんか」「いいえ、その必要はありません」",c:["must not","need not","may not","cannot"],a:1,k:"Must I 〜? への否定の応答は <mark>need not(= don't have to)</mark>。must not だと「禁止」になる。"},
+    {q:"He is late. He ___ have taken the wrong bus.",ja:"彼は遅い。バスを間違えたのかもしれない。",c:["may","cannot","need","shall"],a:0,k:"<mark>may [might] have + 過去分詞</mark>=「〜したかもしれない」(過去の推量)。"},
+    {q:"The ground is wet. It ___ have rained last night.",ja:"地面が濡れている。昨夜雨が降ったに違いない。",c:["must","cannot","need","may not"],a:0,k:"<mark>must have + 過去分詞</mark>=「〜したに違いない」。cannot have done(はずがない)と対で整理。"},
+    {q:"You ___ not worry about such a small mistake.",ja:"そんな小さなミスを心配する必要はない。",c:["need","must","may","will"],a:0,k:"<mark>need not do</mark>=「〜する必要はない」。この need は助動詞なので後ろは原形。"},
+    {q:"___ you both be happy for many years to come!",ja:"お二人が末永くお幸せでありますように。",c:["May","Shall","Would","Must"],a:0,k:"<mark>May + S + 原形!</mark>=祈願文「〜でありますように」。"},
+    {q:"I cannot see this photo ___ thinking of my hometown.",ja:"この写真を見ると必ず故郷を思い出す。",c:["without","with","unless","but"],a:0,k:"<mark>cannot 〜 without doing</mark>=「〜すれば必ず…する」。二重否定で強い肯定。"},
+    {q:"I'd like you ___ this report by noon.",ja:"正午までにこの報告書を仕上げてほしいのですが。",c:["to finish","finish","finishing","finished"],a:0,k:"<mark>would like + O + to do</mark>=「Oに〜してほしい」(want O to do の丁寧形)。"},
+    {q:"You ___ have seen a ghost. You look pale.",ja:"君は幽霊でも見たかのようだ。顔が青いよ。",c:["look as if you","seem to","must","might as well"],a:2,k:"<mark>must have + 過去分詞</mark>=「〜したに違いない」(過去の確信)。"},
+    {q:"He insisted that he ___ innocent.",ja:"彼は自分は無実だと主張した。",c:["was","be","should","were"],a:0,k:"insist が<mark>事実の主張</mark>のときは直説法(was)。要求「〜すべき」なら (should) 原形。文意で判断。"},
+    {q:"I ___ rather not talk about it now.",ja:"今はその話をしたくない。",c:["would","should","could","might"],a:0,k:"<mark>would rather not do</mark>=「むしろ〜したくない」。"},
+    {q:"There ___ be a temple here long ago.",ja:"昔ここに寺があったものだ。",c:["used to","would","should","might"],a:0,k:"過去の<mark>状態</mark>は used to のみ(would は状態に使えない)。"},
+    {q:"He may well be proud of his son, ___ he has achieved so much.",ja:"息子があれだけ成し遂げたのだから、彼が誇るのももっともだ。",c:["for","because of","so","that"],a:0,k:"<mark>may well do</mark>=「〜するのももっともだ」。理由節 for が続く。"},
+    {q:"You might ___ well throw your money away as lend it to him.",ja:"彼に金を貸すくらいなら捨てる方がましだ。",c:["as","so","too","very"],a:0,k:"<mark>might as well A as B</mark>=「BするくらいならAする方がましだ」。"},
+    {q:"I ___ have finished it by now, but I was interrupted.",ja:"今頃は終えているはずだったが、邪魔が入った。",c:["should","must","can","need"],a:0,k:"<mark>should have + 過去分詞</mark>=「〜したはず/すべきだったのに」。実際はしていない含み。"},
+    {q:"He dare not ___ the truth.",ja:"彼はあえて真実を言おうとしない。",c:["tell","to tell","telling","told"],a:0,k:"助動詞の <mark>dare not + 原形</mark>=「あえて〜しない」。"},
+    {t:"s",ja:"外出するよりむしろ家にいたい。",ans:["I","would","rather","stay","home","than","go","out."],k:"<mark>would rather A than B</mark>=「BよりむしろAしたい」。A・Bは動詞の原形。"},
+  ]},
+  subjunctive:{name:"仮定法",qs:[
+    {q:"If I ___ you, I would apologize to her at once.",ja:"もし私があなたなら、すぐに彼女に謝るのに。",c:["am","was","were","had been"],a:2,k:"現在の事実に反する仮定=<mark>仮定法過去</mark>。be動詞は were が原則。"},
+    {q:"I wish I ___ harder when I was in high school.",ja:"高校時代にもっと勉強しておけばよかった。",c:["studied","study","had studied","have studied"],a:2,k:"<mark>過去への後悔</mark>は I wish + 仮定法過去完了。"},
+    {q:"___ it not been for your help, I would have failed.",ja:"あなたの助けがなかったら、失敗していただろう。",c:["If","Had","Should","Were"],a:1,k:"If it had not been for 〜 の if 省略<mark>倒置</mark> Had it not been for 〜。"},
+    {q:"It's high time you ___ to bed.",ja:"もう寝る時間だ。",c:["go","went","will go","have gone"],a:1,k:"It is (high) time + <mark>仮定法過去</mark>。"},
+    {q:"If he ___ to see the result, he would be surprised.",ja:"仮に彼がその結果を見たら、驚くだろう。",c:["is","was","were","will be"],a:2,k:"実現可能性の低い未来の仮定=<mark>if S were to do</mark>。"},
+    {q:"He talks ___ he knew everything.",ja:"彼はまるで何でも知っているかのように話す。",c:["even if","as if","so that","in case"],a:1,k:"<mark>as if + 仮定法過去</mark>=「まるで〜であるかのように」。"},
+    {q:"If I had taken your advice then, I ___ happier now.",ja:"あのとき君の助言に従っていたら、今頃もっと幸せだろうに。",c:["would have been","would be","will be","am"],a:1,k:"<mark>混合仮定法</mark>:if 節は過去(仮定法過去完了)、主節は現在(仮定法過去)。now がヒント。"},
+    {q:"___ for the map, we would have lost our way.",ja:"地図がなかったら、道に迷っていただろう。",c:["But","Except","Unless","Instead"],a:0,k:"<mark>But for 〜 = Without 〜</mark>=「〜がなかったら」。主節の時制で現在/過去の仮定を判断。"},
+    {q:"I wish it ___ stop raining soon.",ja:"早く雨がやんでくれればいいのに。",c:["will","would","can","may"],a:1,k:"I wish + S + <mark>would</mark> do=これからのことへの願望。時制の一致で will → would。"},
+    {q:"If you ___ change your mind, please let me know.",ja:"万一気が変わったら、知らせてください。",c:["will","should","would","shall"],a:1,k:"<mark>if S should do</mark>=「万一〜なら」。主節は命令文や will も可。倒置 Should you 〜 も頻出。"},
+    {q:"A true friend ___ have deserted you in such a situation.",ja:"本当の友人なら、そんな状況で君を見捨てなかっただろう。",c:["will not","would not","must not","cannot"],a:1,k:"<mark>主語に仮定の意味</mark>(A true friend = If he had been a true friend)を含む仮定法過去完了。"},
+    {q:"If only I ___ speak French!",ja:"フランス語が話せさえすればなあ。",c:["can","could","will","may"],a:1,k:"<mark>If only + 仮定法</mark>=「〜でさえあればなあ」(I wish より強い願望)。現在の願望=仮定法過去。"},
+    {q:"Suppose you ___ a million yen, what would you do?",ja:"仮に100万円持っていたら、どうしますか。",c:["have","had","will have","have had"],a:1,k:"<mark>Suppose / Supposing (that) 〜</mark>= If 〜。主節が would なので仮定法過去。"},
+    {q:"I was busy then; ___ , I would have joined the party.",ja:"あのとき忙しかった。さもなければパーティーに参加していただろう。",c:["otherwise","therefore","moreover","however"],a:0,k:"<mark>otherwise = if 〜 not</mark>「さもなければ」。後ろに仮定法の帰結節が続く。"},
+    {q:"I wish I ___ a little taller.",ja:"もう少し背が高ければなあ。",c:["am","were","will be","had been"],a:1,k:"現在の事実に反する願望=<mark>I wish + 仮定法過去</mark>。"},
+    {q:"With a little more patience, you ___ have succeeded.",ja:"もう少し忍耐があれば、あなたは成功していただろうに。",c:["would","will","may","must"],a:0,k:"<mark>with 〜 = if 節の代用</mark>。過去の帰結なので would have + 過去分詞。"},
+    {q:"If you ___ me earlier, I would have helped you.",ja:"もっと早く頼んでくれていたら、手伝ってあげたのに。",c:["asked","had asked","have asked","would ask"],a:1,k:"過去の事実に反する仮定=<mark>仮定法過去完了</mark>:If S had done, S would have done。"},
+    {q:"___ you have any questions, please contact us.",ja:"万一ご質問があれば、ご連絡ください。",c:["Should","If","Had","Were"],a:0,k:"If you should 〜 の if 省略<mark>倒置 Should you 〜</mark>。ビジネス文書でも頻出。"},
+    {q:"I would rather you ___ smoke in this room.",ja:"この部屋ではタバコを吸わないでもらいたい。",c:["don't","didn't","won't","haven't"],a:1,k:"<mark>would rather + S + 仮定法過去</mark>=「Sに〜してもらいたい」。"},
+    {q:"It is essential that everyone ___ the rules.",ja:"全員が規則を守ることが不可欠だ。",c:["follow","follows","followed","will follow"],a:0,k:"<mark>It is essential [necessary / important] that S (should) 原形</mark>=仮定法現在。動詞は原形。"},
+    {q:"He demanded that the report ___ by Monday.",ja:"彼は月曜までに報告書を提出するよう要求した。",c:["be submitted","is submitted","was submitted","submits"],a:0,k:"demand / require / insist などの that 節=<mark>(should) + 原形</mark>。受動なので be submitted。"},
+    {q:"But for water, no living thing ___ .",ja:"水がなければ、いかなる生物も生きられないだろう。",c:["could exist","can exist","exists","existed"],a:0,k:"<mark>But for 〜 = Without 〜</mark>=「〜がなければ」。帰結節は仮定法過去 could exist。"},
+    {q:"He speaks as though he ___ everything about it.",ja:"彼はまるでそれについて何でも知っているかのように話す。",c:["knew","knows","has known","know"],a:0,k:"<mark>as though + 仮定法過去</mark>。現在の事実に反する比喩。"},
+    {q:"If I ___ born in the Edo period, I would be a samurai.",ja:"もし江戸時代に生まれていたら、今頃は侍だろう。",c:["had been","were","was","have been"],a:0,k:"<mark>混合仮定法</mark>:過去の仮定(had been)+現在の帰結(would be)。"},
+    {q:"To hear him talk, you ___ take him for a native speaker.",ja:"彼が話すのを聞けば、母語話者だと思うだろう。",c:["would","will","should","must"],a:0,k:"<mark>不定詞が if 節の代用</mark>:To hear 〜=If you heard 〜。帰結は would。"},
+    {q:"A wiser man ___ have accepted the offer.",ja:"もっと賢い人ならその申し出を受けただろうに。",c:["would","will","should","must"],a:0,k:"<mark>主語(A wiser man)に仮定条件</mark>を含む仮定法過去完了。"},
+    {t:"s",ja:"水がなければ、いかなる生物も生きられないだろう。",ans:["Were","it","not","for","water,","nothing","could","live."],k:"If it were not for 〜 の<mark>倒置形 Were it not for 〜</mark>=「〜がなければ」(現在の仮定)。"},
+  ]},
+  infinitive:{name:"不定詞",qs:[
+    {q:"The scholarship ___ him to study abroad.",ja:"その奨学金のおかげで彼は留学できた。",c:["made","let","enabled","had"],a:2,k:"<mark>enable + O + to do</mark>=「Oが〜するのを可能にする」。allow / encourage / force + O + to do も同型。"},
+    {q:"This box is ___ heavy for me to carry.",ja:"この箱は重すぎて私には運べない。",c:["so","too","very","such"],a:1,k:"<mark>too 〜 for 人 to do</mark>=「…すぎて(人)には〜できない」。so 〜 that … との書き換え頻出。"},
+    {q:"He seems ___ ill last week.",ja:"彼は先週病気だったようだ。",c:["to be","being","to have been","that he was"],a:2,k:"seems(現在)より前の内容=<mark>完了不定詞</mark> to have been。"},
+    {q:"I left home early ___ miss the train.",ja:"電車に乗り遅れないように早く家を出た。",c:["in order to","so as not to","not so as to","in order not"],a:1,k:"不定詞の否定は<mark>not を to の直前</mark>に:so as not to do / in order not to do。"},
+    {q:"It was careless ___ you to leave the door unlocked.",ja:"ドアの鍵を掛け忘れるとは不注意だったね。",c:["for","of","to","with"],a:1,k:"人の<mark>性質を表す形容詞</mark>(kind, careless, foolish 等)では for ではなく <mark>of + 人</mark>。"},
+    {q:"I had no choice ___ to accept the offer.",ja:"その申し出を受け入れるしかなかった。",c:["and","but","except for","instead"],a:1,k:"<mark>have no choice but to do</mark>=「〜するしかない」。= cannot help doing。"},
+    {q:"He grew up ___ a famous musician.",ja:"彼は成長して有名な音楽家になった。",c:["to be","being","be","been"],a:0,k:"<mark>結果を表す不定詞</mark>:grow up to be 〜=「成長して〜になる」。live to be 90(90歳まで生きる)も同型。"},
+    {q:"I'm glad ___ you again.",ja:"またお会いできてうれしいです。",c:["to see","seeing","see","saw"],a:0,k:"<mark>感情の原因</mark>を表す副詞的用法:glad / happy / sorry + to do。"},
+    {q:"This book is easy ___ .",ja:"この本は読みやすい。",c:["to read","to read it","to be read","reading"],a:0,k:"<mark>難易の形容詞 + to do</mark>(tough構文)。主語 = 不定詞の意味上の目的語なので it は置かない。"},
+    {q:"I don't know ___ to do next.",ja:"次に何をすべきか分からない。",c:["what","that","if","which of"],a:0,k:"<mark>疑問詞 + to 不定詞</mark>=名詞句。what to do / how to use / where to go など。"},
+    {q:"He pretended ___ asleep when his mother came in.",ja:"母が入ってきたとき、彼は眠っているふりをした。",c:["to be","being","be","been"],a:0,k:"<mark>pretend to do</mark>=「〜するふりをする」。不定詞のみを目的語に取る(decide, hope, promise, refuse も)。"},
+    {q:"To make matters ___ , it began to snow.",ja:"さらに悪いことに、雪が降り始めた。",c:["worse","worst","bad","badly"],a:0,k:"<mark>to make matters worse</mark>=「さらに悪いことに」。独立不定詞(to tell the truth, to be honest 等)。"},
+    {q:"All you have to do is ___ this button.",ja:"このボタンを押しさえすればよい。",c:["press","pressing","pressed","will press"],a:0,k:"<mark>All you have to do is (to) do</mark>=「〜しさえすればよい」。補語の to は省略可=原形が正解。"},
+    {q:"You ___ to hand in the essay by Friday.",ja:"金曜日までに小論文を提出することになっている。",c:["are","have","ought","must"],a:0,k:"<mark>be to do</mark>=予定・義務・運命などを表す。are to hand in=「提出することになっている」。"},
+    {q:"The teacher made us ___ the classroom after school.",ja:"先生は放課後、私たちに教室を掃除させた。",c:["clean","to clean","cleaning","cleaned"],a:0,k:"使役動詞 <mark>make / let / have + O + 原形不定詞</mark>。受動態になると to が復活する点も重要。"},
+    {q:"Could you help me ___ this table to the next room?",ja:"このテーブルを隣の部屋に運ぶのを手伝ってくれませんか。",c:["move","moving","moved","to be moved"],a:0,k:"<mark>help + O + (to) do</mark>。to は省略可なので原形が正解。"},
+    {q:"It is difficult ___ him to get up early every day.",ja:"毎日早起きするのは彼には難しい。",c:["for","of","to","with"],a:0,k:"不定詞の意味上の主語は <mark>for + 人</mark>。性質を表す形容詞(kind 等)のときだけ of + 人。"},
+    {q:"You should know better than ___ such a rude thing.",ja:"そんな失礼なことを言うほど愚かではないはずだ。",c:["to say","saying","say","said"],a:0,k:"<mark>know better than to do</mark>=「〜するほど愚かではない」。"},
+    {q:"I happened ___ an old friend of mine at the airport.",ja:"空港で偶然旧友に会った。",c:["to meet","meeting","meet","met"],a:0,k:"<mark>happen to do</mark>=「偶然〜する」。= meet 〜 by chance。seem / prove to do と同じく不定詞のみ。"},
+    {q:"He is said ___ a genius in his youth.",ja:"彼は若い頃、天才だったと言われている。",c:["to have been","to be","being","that he was"],a:0,k:"述語(is said)より前=<mark>完了不定詞 to have been</mark>。"},
+    {q:"She was the first woman ___ to space.",ja:"彼女は宇宙へ行った最初の女性だった。",c:["to go","going","went","gone"],a:0,k:"<mark>the first / last / only + 名詞 + to do</mark>=名詞を修飾する形容詞的用法。"},
+    {q:"To be ___ , I don't like his attitude.",ja:"正直に言うと、彼の態度が好きではない。",c:["honest","honestly","honesty","honestly speaking"],a:0,k:"<mark>to be honest (with you)</mark>=「正直に言うと」。独立不定詞。"},
+    {q:"He worked hard, only ___ .",ja:"彼は懸命に働いたが、結局失敗しただけだった。",c:["to fail","failing","to have failed","failed"],a:0,k:"<mark>only to do</mark>=「(結局)〜しただけ」(残念な結果)。"},
+    {q:"This river is dangerous ___ in.",ja:"この川は泳ぐのに危険だ。",c:["to swim","to swim it","swimming","for swimming"],a:0,k:"tough構文:主語 = 不定詞の意味上の目的語。swim in this river の in を残す。it は不要。"},
+    {q:"He is believed ___ abroad last year.",ja:"彼は昨年海外へ行ったと信じられている。",c:["to have gone","to go","going","that he went"],a:0,k:"述語(is believed)より前=<mark>完了不定詞 to have gone</mark>。"},
+    {q:"The problem remains ___ .",ja:"その問題は未解決のままだ。",c:["to be solved","to solve","solving","solved"],a:0,k:"<mark>be + to be done</mark>=「〜されるべき/されていない」。remain to be solved=未解決のまま。"},
+    {q:"There is no one ___ on in this crisis.",ja:"この危機で頼れる人が誰もいない。",c:["to rely","relying","to be relied","to rely up"],a:0,k:"名詞を修飾する不定詞。rely on の <mark>on を残す</mark>:no one to rely on。"},
+    {q:"She was made ___ wait for an hour.",ja:"彼女は1時間待たされた。",c:["to","/","for","that"],a:0,k:"使役 make の受動態は<mark>to が復活</mark>:be made to do。"},
+    {t:"s",ja:"この問題は難しすぎて私には答えられない。",ans:["This","question","is","too","difficult","for","me","to","answer."],k:"<mark>too + 形容詞 + for 人 + to do</mark> の語順。answer の目的語は置かない(This question が意味上の目的語)。"},
+  ]},
+  gerund:{name:"動名詞",qs:[
+    {q:"Don't forget ___ the letter on your way home.",ja:"帰り道に忘れずに手紙を出してね。",c:["mailing","to mail","mail","mailed"],a:1,k:"forget <mark>to do</mark>=「(これから)〜し忘れる」/ forget doing=「〜したことを忘れる」。"},
+    {q:"He stopped ___ a cigarette.",ja:"彼は立ち止まってタバコを吸った。",c:["smoke","to smoke","smoking","smoked"],a:1,k:"stop <mark>to do</mark>=「〜するために立ち止まる」/ stop doing=「〜するのをやめる」。"},
+    {q:"You should avoid ___ out alone at night.",ja:"夜の一人歩きは避けるべきだ。",c:["to go","going","go","gone"],a:1,k:"avoid は<mark>動名詞のみ</mark>を目的語に取る(mind, enjoy, give up, finish, escape, practice…)。"},
+    {q:"I'm used to ___ up early in the morning.",ja:"早起きには慣れている。",c:["get","getting","got","have gotten"],a:1,k:"be used to <mark>doing</mark>。この to は前置詞。used to do(昔〜したものだ)と区別。"},
+    {q:"It is no use ___ over spilt milk.",ja:"覆水盆に返らず。",c:["to cry","cry","crying","cried"],a:2,k:"<mark>It is no use doing</mark>=「〜しても無駄だ」。"},
+    {q:"They objected to ___ treated like children.",ja:"彼らは子ども扱いされることに反対した。",c:["be","being","been","have been"],a:1,k:"object to の to は<mark>前置詞</mark>。受け身の内容なので<mark>受動動名詞 being + 過去分詞</mark>。"},
+    {q:"___ arriving at the station, he called his mother.",ja:"駅に着くとすぐに、彼は母親に電話した。",c:["In","On","At","By"],a:1,k:"<mark>On doing</mark>=「〜するとすぐに」。In doing=「〜する際に」と区別。"},
+    {q:"I don't feel like ___ out tonight.",ja:"今夜は外出する気分ではない。",c:["going","to go","go","gone"],a:0,k:"<mark>feel like doing</mark>=「〜したい気がする」。like は前置詞。"},
+    {q:"This museum is well worth ___ .",ja:"この美術館は十分訪れる価値がある。",c:["visiting","to visit","visited","a visit to"],a:0,k:"<mark>be worth doing</mark>=「〜する価値がある」。主語が意味上の目的語なので visiting it とはしない。"},
+    {q:"The heavy rain prevented us from ___ out.",ja:"大雨のせいで私たちは外出できなかった。",c:["going","to go","go","gone"],a:0,k:"<mark>prevent / keep / stop + O + from doing</mark>=「Oが〜するのを妨げる」。無生物主語構文の定番。"},
+    {q:"I remember ___ this movie when I was a child.",ja:"子どもの頃この映画を見たのを覚えている。",c:["to see","seeing","see","seen"],a:1,k:"remember <mark>doing</mark>=「〜したことを覚えている」(過去)/ remember to do=「忘れずに〜する」(未来)。"},
+    {q:"He gave up ___ to persuade her.",ja:"彼は彼女を説得しようとするのをあきらめた。",c:["to try","trying","try","tried"],a:1,k:"<mark>give up doing</mark>=「〜するのをやめる・あきらめる」。動名詞のみを取る動詞。"},
+    {q:"This shirt is dirty. It needs ___ .",ja:"このシャツは汚れている。洗う必要がある。",c:["washing","to wash","wash","washed"],a:0,k:"<mark>need doing = need to be done</mark>。動名詞が受動の意味を持つ特殊用法(want doing も同様)。"},
+    {q:"Do you mind ___ opening the window?",ja:"私が窓を開けてもかまいませんか。",c:["I","my","me to","mine"],a:1,k:"<mark>動名詞の意味上の主語</mark>は所有格(または目的格):mind my [me] doing。「あなたが開ける」なら Would you mind opening 〜?。"},
+    {q:"There is no ___ what will happen in the future.",ja:"将来何が起こるかは分からない。",c:["telling","tell","to tell","told"],a:0,k:"<mark>There is no doing</mark>=「〜することはできない」。= It is impossible to do。"},
+    {q:"She is busy ___ for the entrance exam.",ja:"彼女は入試の準備で忙しい。",c:["preparing","to prepare","prepare","prepared"],a:0,k:"<mark>be busy (in) doing</mark>=「〜するのに忙しい」。in は通例省略。"},
+    {q:"He spent the whole weekend ___ video games.",ja:"彼は週末をまるまるゲームをして過ごした。",c:["playing","to play","play","played"],a:0,k:"<mark>spend + 時間 + (in) doing</mark>=「〜して時間を過ごす」。"},
+    {q:"I had difficulty ___ his handwriting.",ja:"彼の筆跡を読むのに苦労した。",c:["reading","to read","read","for reading"],a:0,k:"<mark>have difficulty [trouble] (in) doing</mark>=「〜するのに苦労する」。"},
+    {q:"He insisted on ___ for the meal.",ja:"彼は食事代を払うと言って聞かなかった。",c:["paying","to pay","pay","paid"],a:0,k:"<mark>insist on doing</mark>=「〜すると主張する」。前置詞 on の後は動名詞。"},
+    {q:"He is proud of ___ the prize in his youth.",ja:"彼は若い頃その賞を取ったことを誇りにしている。",c:["having won","to win","win","to have won"],a:0,k:"述語動詞より<mark>前の内容は完了動名詞 having + 過去分詞</mark>。前置詞 of の後なので不定詞は不可。"},
+    {q:"It is no use ___ him; he won't listen.",ja:"彼に話しても無駄だ。聞く耳を持たない。",c:["talking to","to talk to","talk to","talked to"],a:0,k:"<mark>It is no use doing</mark>=「〜しても無駄だ」。"},
+    {q:"On ___ home, he took a hot bath.",ja:"帰宅するとすぐ、彼は熱い風呂に入った。",c:["arriving","arrival to","arrive","arrived"],a:0,k:"<mark>On doing</mark>=「〜するとすぐに」。前置詞 on の後は動名詞。"},
+    {q:"Would you mind my ___ the window?",ja:"窓を開けてもかまいませんか。",c:["opening","to open","open","opened"],a:0,k:"動名詞の意味上の主語は所有格 my。mind の目的語は<mark>動名詞</mark>。"},
+    {q:"I don't mind ___ alone.",ja:"一人で働くのは気にならない。",c:["working","to work","work","worked"],a:0,k:"mind は<mark>動名詞のみ</mark>を目的語に取る(megafeps)。"},
+    {q:"He narrowly escaped ___ by the car.",ja:"彼はかろうじて車にはねられずにすんだ。",c:["being hit","to be hit","hitting","to hit"],a:0,k:"escape は動名詞を取る。受身の意味なので<mark>受動動名詞 being + 過去分詞</mark>。"},
+    {t:"s",ja:"彼はさよならも言わずに部屋を出て行った。",ans:["He","left","the","room","without","saying","goodbye."],k:"<mark>without doing</mark>=「〜せずに」。前置詞の後は動名詞。"},
+  ]},
+  participle:{name:"分詞",qs:[
+    {q:"___ from the plane, the island looks like a heart.",ja:"飛行機から見ると、その島はハート形に見える。",c:["Seeing","Seen","To see","Having seen"],a:1,k:"主語 the island は「<mark>見られる</mark>」側=受動の分詞構文 <mark>Seen</mark>。"},
+    {q:"I had my hair ___ yesterday.",ja:"昨日髪を切ってもらった。",c:["cut","to cut","cutting","be cut"],a:0,k:"have + O + <mark>過去分詞</mark>=「Oを〜してもらう/される」。hair は切られる側。"},
+    {q:"I'm sorry to have kept you ___ so long.",ja:"長らくお待たせしてすみません。",c:["wait","to wait","waiting","waited"],a:2,k:"keep + O + <mark>doing</mark>=「Oを〜させ続ける」。you は待つ(能動)側。"},
+    {q:"He was listening to music with his eyes ___ .",ja:"彼は目を閉じて音楽を聴いていた。",c:["closing","closed","close","to close"],a:1,k:"<mark>付帯状況の with + O + 分詞</mark>。目は「閉じられる」側=過去分詞 closed。"},
+    {q:"___ from his accent, he must be from Osaka.",ja:"訛りから判断すると、彼は大阪出身に違いない。",c:["Judged","Judging","To judge","Having judged"],a:1,k:"<mark>Judging from 〜</mark>=「〜から判断すると」。慣用的独立分詞構文(generally speaking 等)。"},
+    {q:"The news was ___ to everyone in the room.",ja:"その知らせは部屋の全員にとって驚きだった。",c:["surprised","surprising","surprise","to surprise"],a:1,k:"感情動詞の分詞:物が主語で「(人を)驚か<mark>せる</mark>」なら <mark>-ing</mark>、人が「驚か<mark>される</mark>」なら -ed。"},
+    {q:"The man ___ over there is my uncle.",ja:"あそこに立っている男性は私のおじだ。",c:["stands","standing","stood","to stand"],a:1,k:"名詞を後ろから修飾する<mark>現在分詞</mark>(能動・進行)。2語以上の分詞句は名詞の後ろに置く。"},
+    {q:"The language ___ in Mexico is Spanish.",ja:"メキシコで話されている言語はスペイン語だ。",c:["speaking","spoken","to speak","speaks"],a:1,k:"言語は「話<mark>される</mark>」側=<mark>過去分詞</mark>の後置修飾。"},
+    {q:"I heard my name ___ from behind.",ja:"後ろから名前を呼ばれるのが聞こえた。",c:["call","to call","calling","called"],a:3,k:"知覚動詞 + O + <mark>過去分詞</mark>=「Oが〜されるのを聞く/見る」。name は呼ばれる側。"},
+    {q:"___ what to say, I remained silent.",ja:"何と言えばよいか分からず、私は黙っていた。",c:["Not knowing","Knowing not","Don't know","Not known"],a:0,k:"分詞構文の否定は<mark>Not を分詞の直前</mark>に置く。"},
+    {q:"___ all my homework, I went out to play.",ja:"宿題を全部終えてから、遊びに出かけた。",c:["Finishing","Having finished","Finished","To finish"],a:1,k:"主節より<mark>前に完了した</mark>ことを表す完了分詞構文 <mark>Having + 過去分詞</mark>。"},
+    {q:"She had her passport ___ on the train.",ja:"彼女は電車内でパスポートを盗まれた。",c:["steal","stolen","stealing","to steal"],a:1,k:"have + O + <mark>過去分詞</mark>の「被害」用法=「Oを〜される」。"},
+    {q:"Generally ___ , the Japanese are hardworking.",ja:"一般的に言って、日本人は勤勉だ。",c:["speaking","spoken","to speak","speak"],a:0,k:"<mark>generally speaking</mark>=「一般的に言えば」。慣用的独立分詞構文(strictly / frankly speaking 等)。"},
+    {q:"There was a cat ___ on the roof of the house.",ja:"家の屋根で眠っている猫がいた。",c:["sleeping","slept","to sleep","sleeps"],a:0,k:"<mark>There is + O + doing</mark>=「〜しているOがいる」。cat は眠る(能動)側=現在分詞。"},
+    {q:"Keep the door ___ while I'm out.",ja:"私が外出している間、ドアに鍵をかけておきなさい。",c:["locked","locking","to lock","lock"],a:0,k:"keep + O + <mark>過去分詞</mark>=「Oを〜された状態に保つ」。door は施錠される側。"},
+    {q:"Weather ___ , we will go hiking tomorrow.",ja:"天気がよければ、明日ハイキングに行きます。",c:["permitting","permitted","permits","to permit"],a:0,k:"<mark>weather permitting</mark>=「天気が許せば」。主語が異なる<mark>独立分詞構文</mark>。"},
+    {q:"I was ___ with the long, monotonous lecture.",ja:"長く単調な講義に退屈した。",c:["boring","bored","bore","boredom"],a:1,k:"人が「退屈<mark>させられる</mark>」= <mark>bored</mark>。講義が退屈させる側なら boring。"},
+    {q:"Don't leave the water ___ while you brush your teeth.",ja:"歯を磨いている間、水を出しっぱなしにしないで。",c:["running","run","to run","ran"],a:0,k:"leave + O + <mark>doing</mark>=「Oを〜したままにする」。water は流れる(能動)側。"},
+    {q:"The teacher caught him ___ in the exam.",ja:"先生は彼が試験でカンニングしているところを見つけた。",c:["cheating","to cheat","cheat","cheated"],a:0,k:"<mark>catch + O + doing</mark>=「Oが〜しているところを見つける」。find O doing も同型。"},
+    {q:"The results were ___ .",ja:"その結果は満足のいくものだった。",c:["satisfying","satisfied","satisfy","satisfaction"],a:0,k:"物が主語で「(人を)満足<mark>させる</mark>」→ -ing(satisfying)。人が主語なら satisfied。"},
+    {q:"I found the book very ___ .",ja:"その本はとても面白かった。",c:["interesting","interested","interest","to interest"],a:0,k:"本が「面白がらせる」側=<mark>interesting</mark>。I was interested(人が興味を持たされる)と区別。"},
+    {q:"The movie was really ___ .",ja:"その映画は本当に感動的だった。",c:["moving","moved","move","to move"],a:0,k:"映画が「感動させる」側=<mark>moving</mark>。"},
+    {q:"All things ___ , he did a good job.",ja:"すべてを考慮すると、彼はよくやった。",c:["considered","considering","to consider","consider"],a:0,k:"<mark>all things considered</mark>=「すべてを考慮すると」。独立分詞構文(受動)。"},
+    {q:"He sat there with his arms ___ .",ja:"彼は腕を組んでそこに座っていた。",c:["folded","folding","fold","to fold"],a:0,k:"付帯状況 with + O + <mark>過去分詞</mark>。腕は「組まれる」側。"},
+    {q:"___ what to do next, she asked her teacher.",ja:"次に何をすべきか分からなかったので、彼女は先生に尋ねた。",c:["Not knowing","Not known","Knowing not","Don't know"],a:0,k:"分詞構文の否定は Not を分詞の前に。"},
+    {q:"The sun ___ , we set off on our journey.",ja:"日が昇ったので、私たちは旅に出発した。",c:["having risen","rising","risen","rose"],a:0,k:"主節と主語が異なり、かつ主節より前=<mark>独立完了分詞構文 having + 過去分詞</mark>。"},
+    {q:"Other things ___ equal, the simpler plan is better.",ja:"他の条件が同じなら、単純な計画の方がよい。",c:["being","are","been","to be"],a:0,k:"<mark>other things being equal</mark>=「他の条件が同じなら」。独立分詞構文の慣用。"},
+    {q:"___ from a distance, the rock looks like a face.",ja:"遠くから見ると、その岩は顔のように見える。",c:["Seen","Seeing","To see","Having seen"],a:0,k:"岩は「見られる」側=<mark>過去分詞 Seen</mark>(受動の分詞構文)。"},
+    {t:"s",ja:"彼女は子どもたちに囲まれて座っていた。",ans:["She","sat","surrounded","by","her","children."],k:"sit + <mark>過去分詞</mark>(受動の状態)。「囲まれて」= surrounded by 〜。"},
+  ]},
+  comparison:{name:"比較",qs:[
+    {q:"The higher we climbed, ___ it became.",ja:"高く登れば登るほど、寒くなった。",c:["colder","the colder","the coldest","much colder"],a:1,k:"<mark>The 比較級 〜, the 比較級 …</mark>=「〜すればするほど…」。"},
+    {q:"This computer is ___ superior to mine.",ja:"このコンピュータは私のよりはるかに優れている。",c:["very","much","more","most"],a:1,k:"superior / inferior / senior / junior は <mark>to</mark> を取る。強調は <mark>much / far</mark>。"},
+    {q:"He has ___ books as I do.",ja:"彼は私の3倍の本を持っている。",c:["three times as many","as three times many","three times many as","as many three times"],a:0,k:"倍数表現は <mark>X times as 〜 as</mark> の語順。"},
+    {q:"No other student in the class is ___ than Ken.",ja:"クラスでケンより背の高い生徒はいない。",c:["tall","as tall","taller","the tallest"],a:2,k:"<mark>No other 単数名詞 + 比較級 than</mark>=最上級の意味。"},
+    {q:"She is not so much a singer ___ an actress.",ja:"彼女は歌手というよりむしろ女優だ。",c:["but","as","than","so"],a:1,k:"<mark>not so much A as B</mark>=「AというよりむしろB」。"},
+    {q:"I have ___ than 1,000 yen with me now.",ja:"今、たった千円しか持っていない。",c:["no more","no less","not more","not less"],a:0,k:"<mark>no more than = only</mark>「たった〜しか」。not more than = at most。"},
+    {q:"He is ___ of the two brothers.",ja:"彼は2人の兄弟のうち背の高い方だ。",c:["tall","taller","the taller","the tallest"],a:2,k:"<mark>2者間の比較は the + 比較級 + of the two</mark>。3者以上なら最上級。"},
+    {q:"I like spring ___ of all the seasons.",ja:"すべての季節の中で春が一番好きだ。",c:["well","better","best","most good"],a:2,k:"well - better - <mark>best</mark>。like A (the) best of / in 〜=「〜の中でAが一番好き」。"},
+    {q:"This is ___ interesting book that I have ever read.",ja:"これは今までに読んだ中で一番面白い本だ。",c:["most","the most","more","the more"],a:1,k:"<mark>the + 最上級 + that S have ever done</mark>=「今までに〜した中で最も…」。"},
+    {q:"He can't even read hiragana, ___ kanji.",ja:"彼はひらがなさえ読めない。まして漢字は言うまでもない。",c:["much less","much more","still more","no less"],a:0,k:"否定文の後の<mark>much [still] less</mark>=「まして〜ない」。肯定文なら much [still] more。"},
+    {q:"He ___ lives in this town. He moved out last year.",ja:"彼はもうこの町には住んでいない。昨年引っ越した。",c:["no longer","not longer","no more than","any longer"],a:0,k:"<mark>no longer = not 〜 any longer</mark>=「もはや〜ない」。any longer 単独では否定語が必要。"},
+    {q:"I prefer coffee ___ tea.",ja:"紅茶よりコーヒーの方が好きだ。",c:["than","to","over than","from"],a:1,k:"<mark>prefer A to B</mark>=「BよりAを好む」。than ではなく to。"},
+    {q:"Tom is the tallest ___ the three.",ja:"トムは3人の中で一番背が高い。",c:["in","of","among of","at"],a:1,k:"最上級 + <mark>of + 複数(仲間)</mark> / <mark>in + 範囲・場所</mark>(in the class)。"},
+    {q:"Please reply as soon as ___ .",ja:"できるだけ早く返信してください。",c:["possible","you possible","possibly","can"],a:0,k:"<mark>as 〜 as possible</mark>= as 〜 as one can=「できるだけ〜」。"},
+    {q:"It is getting ___ these days.",ja:"最近ますます暖かくなってきている。",c:["warmer and warmer","warm and warm","more and more warm","warmest"],a:0,k:"<mark>比較級 + and + 比較級</mark>=「ますます〜」。1音節の形容詞は -er and -er の形。"},
+    {q:"She is ___ the best singer in our school.",ja:"彼女はわが校で断然一番の歌い手だ。",c:["by far","very","much more","so"],a:0,k:"最上級の強調は <mark>by far / much</mark> + the 最上級。very は very best の語順のみ可。"},
+    {q:"As ___ as fifty people attended the meeting.",ja:"50人もの人がその会議に出席した。",c:["many","much","more","most"],a:0,k:"<mark>as many as + 数詞</mark>=「〜もの(数の多さの強調)」。量なら as much as。"},
+    {q:"It will take ___ least two hours to get there.",ja:"そこへ着くには少なくとも2時間かかるだろう。",c:["at","in","for","on"],a:0,k:"<mark>at least</mark>=「少なくとも」⇔ at most=「多くても」。at best / at worst も整理。"},
+    {q:"This product is ___ to that one in quality.",ja:"この製品は品質の点であちらより劣る。",c:["inferior","lower","weaker","cheaper"],a:0,k:"<mark>be inferior to 〜</mark>=「〜より劣る」⇔ superior to。than を使わないラテン比較級。"},
+    {q:"This question is ___ difficult than it looks.",ja:"この問題は見た目ほど難しくない。",c:["less","little","least","fewer"],a:0,k:"<mark>less + 原級 + than</mark>=「〜ほど…でない」(劣勢比較)。= not as 〜 as。"},
+    {q:"He is not ___ a doctor. He is a nurse.",ja:"彼は医者ではなく看護師だ。",c:["so much as","as much as","much as","so much"],a:0,k:"文脈により not so much A as B(AというよりB)。ここは<mark>not so much as</mark>のまとまりで頻出パターン。"},
+    {q:"He knows better than to ___ money to strangers.",ja:"彼は他人にお金を貸すほど愚かではない。",c:["lend","borrow","rent","owe"],a:0,k:"know better than to do=「〜しないだけの分別がある」。lend=貸す。"},
+    {q:"The higher you go up, the ___ the air becomes.",ja:"高く登るほど空気は薄くなる。",c:["thinner","thin","thinnest","more thin"],a:0,k:"<mark>The 比較級 〜, the 比較級 …</mark>。thin の比較級は thinner。"},
+    {q:"She is second to ___ in her skill.",ja:"彼女の技術は誰にも劣らない。",c:["none","no","nothing","any"],a:0,k:"<mark>second to none</mark>=「誰にも劣らない・最高の」。"},
+    {q:"This is ___ far the best restaurant in town.",ja:"ここは町で断然一番のレストランだ。",c:["by","in","at","on"],a:0,k:"<mark>by far + the 最上級</mark>=最上級の強調「断然」。"},
+    {q:"I like tennis better than any other ___ .",ja:"私は他のどのスポーツよりテニスが好きだ。",c:["sport","sports","of sports","the sport"],a:0,k:"<mark>比較級 + than any other + 単数名詞</mark>=最上級相当。any other の後は単数。"},
+    {q:"He is none the ___ for his failure.",ja:"彼は失敗してもかえって元気なくらいだ。",c:["worse","worst","bad","less"],a:0,k:"<mark>none the 比較級 for 〜</mark>=「〜だからといって…なわけではない」。none the worse for=「〜にもかかわらず悪くない」。"},
+    {q:"I like him all the ___ for his faults.",ja:"欠点があるからこそ、私はいっそう彼が好きだ。",c:["better","worse","more","less"],a:0,k:"<mark>all the 比較級 for [because] 〜</mark>=「〜だからいっそう…」。理由を示すと差が強調される。"},
+    {q:"He is not so much a scholar ___ a writer.",ja:"彼は学者というより作家だ。",c:["as","than","but","so"],a:0,k:"<mark>not so much A as B</mark>=「AというよりむしろB」。"},
+    {q:"There is no one but ___ his own faults.",ja:"自分の欠点を持たない者はいない。",c:["has","have","having","had"],a:0,k:"no one but 〜(否定含む関係代名詞)+単数動詞 has。二重否定。"},
+    {t:"s",ja:"時間ほど貴重なものはない。",ans:["Nothing","is","more","precious","than","time."],k:"<mark>Nothing is 比較級 than 〜</mark>=最上級相当表現。= Time is the most precious thing。"},
+  ]},
+  relative:{name:"関係詞",qs:[
+    {q:"This is exactly ___ I wanted to say.",ja:"これがまさに私の言いたかったことだ。",c:["that","which","what","whose"],a:2,k:"先行詞を含む関係代名詞 <mark>what = the thing(s) which</mark>。"},
+    {q:"The house ___ he lives is very old.",ja:"彼が住んでいる家はとても古い。",c:["which","in which","whose","what"],a:1,k:"live <mark>in</mark> the house の関係=<mark>前置詞+関係代名詞</mark> in which(= where)。"},
+    {q:"I have a friend ___ father is a famous pianist.",ja:"父親が有名なピアニストの友人がいる。",c:["who","whom","whose","which"],a:2,k:"所有関係=<mark>whose + 名詞</mark>。"},
+    {q:"He said he had passed the exam, ___ was a lie.",ja:"彼は試験に受かったと言ったが、それは嘘だった。",c:["that","which","what","who"],a:1,k:"コンマの後で<mark>前文全体を受ける</mark>非制限用法の which。that は不可。"},
+    {q:"___ comes first will get the prize.",ja:"最初に来た人が誰でも賞をもらえる。",c:["Who","Whoever","Whomever","Whatever"],a:1,k:"<mark>whoever = anyone who</mark>。節内で comes の主語。"},
+    {q:"Do you remember the day ___ we first met?",ja:"初めて会った日を覚えていますか。",c:["which","where","when","what"],a:2,k:"先行詞が「時」+ 後ろが完全文=<mark>関係副詞 when</mark>。"},
+    {q:"The man ___ I thought was honest deceived me.",ja:"正直だと思っていた男が私をだました。",c:["who","whom","whose","which"],a:0,k:"<mark>連鎖関係代名詞</mark>:I thought は挿入。関係詞は was の主語なので<mark>主格 who</mark>。whom を選ばせる引っかけ。"},
+    {q:"This is the reason ___ he was late for school.",ja:"これが彼が学校に遅刻した理由だ。",c:["which","why","how","what"],a:1,k:"先行詞 the reason + 完全文=<mark>関係副詞 why</mark>。"},
+    {q:"This is ___ he solved the difficult problem.",ja:"このようにして彼はその難問を解いた。",c:["the way how","how","why","what"],a:1,k:"「〜する方法」は <mark>the way か how のどちらか一方</mark>。the way how は不可。"},
+    {q:"___ hard you may try, you cannot finish it in a day.",ja:"どんなに頑張っても、それを1日では終えられない。",c:["However","Whatever","Whoever","How"],a:0,k:"<mark>However + 形容詞/副詞 + S + V</mark>=「どんなに〜でも」(譲歩)。= No matter how。"},
+    {q:"___ happens, I will stand by you.",ja:"何が起ころうとも、私はあなたの味方だ。",c:["Whatever","However","Whichever of","What"],a:0,k:"<mark>Whatever</mark>= No matter what=「何が[を]〜しようとも」。節内で happens の主語。"},
+    {q:"He has two sons, both of ___ are doctors.",ja:"彼には息子が2人いて、2人とも医者だ。",c:["who","whom","which","them"],a:1,k:"<mark>数量詞 + of + 関係代名詞</mark>:both [all / some / one] of whom。前置詞 of の後なので目的格 whom。"},
+    {q:"Osaka is a city ___ population is the second largest in Japan.",ja:"大阪は人口が日本で2番目に多い都市だ。",c:["which","whose","where","that"],a:1,k:"「その都市の人口」=所有関係なので <mark>whose + 名詞</mark>。先行詞が物でも whose を使える。"},
+    {q:"This is the best movie ___ I have ever seen.",ja:"これは今までに見た中で最高の映画だ。",c:["that","what","whose","of which"],a:0,k:"先行詞に<mark>最上級・all・the only・the first</mark> 等が付くと関係代名詞は <mark>that</mark> が好まれる。"},
+    {q:"The chair on ___ he was sitting suddenly broke.",ja:"彼が座っていた椅子が突然壊れた。",c:["which","that","it","whom"],a:0,k:"<mark>前置詞の直後に that は置けない</mark>。前置詞 + which [whom] の形。"},
+    {q:"He gave me ___ little money he had.",ja:"彼はなけなしのお金を全部私にくれた。",c:["what","that","which","how"],a:0,k:"<mark>what little [few] + 名詞</mark>=「(少ないながら)ある限りの〜」。関係形容詞の what。"},
+    {q:"You may choose ___ book you like from this shelf.",ja:"この棚からどの本でも好きなものを選んでよい。",c:["whichever","whoever","however","wherever"],a:0,k:"<mark>whichever + 名詞</mark>=「どちらの[どの]〜でも」。名詞を伴える複合関係形容詞。"},
+    {q:"This is ___ I bought the watch.",ja:"ここが私がその時計を買った場所です。",c:["where","which","what","whom"],a:0,k:"関係副詞 <mark>where は先行詞(the place)を省略</mark>できる。This is where 〜=「ここが〜する場所だ」。"},
+    {q:"Heaven helps ___ who help themselves.",ja:"天は自ら助くる者を助く。",c:["those","they","them","that"],a:0,k:"<mark>those who 〜</mark>=「〜する人々」(= people who)。ことわざにも頻出の定型。"},
+    {q:"Tokyo, ___ I visited last year, is a huge city.",ja:"昨年訪れた東京は巨大な都市だ。",c:["which","that","where","what"],a:0,k:"固有名詞の後の<mark>非制限用法</mark>は which(that は不可)。visited の目的語なので which。"},
+    {q:"There are cases ___ honesty does not pay.",ja:"正直が割に合わない場合もある。",c:["where","which","what","whose"],a:0,k:"先行詞 cases(抽象的な「場面」)+完全文=<mark>関係副詞 where</mark>。"},
+    {q:"He is not ___ he was ten years ago.",ja:"彼は10年前の彼ではない。",c:["what","that","which","who"],a:0,k:"<mark>what S was [used to be]</mark>=「昔のS」。what he is=「今のS(人柄・状態)」。"},
+    {q:"Give this ticket to ___ wants it.",ja:"欲しい人が誰でもいいのでこの券をあげてください。",c:["whoever","whomever","whatever","whichever"],a:0,k:"前置詞 to の目的語に見えるが、節内で wants の<mark>主語</mark>なので whoever。格は節内での役割で決まる。"},
+    {q:"Reading is to the mind ___ food is to the body.",ja:"読書と精神の関係は、食物と肉体の関係に等しい。",c:["what","that","which","as"],a:0,k:"<mark>A is to B what C is to D</mark>=「AとBの関係はCとDの関係に等しい」。定型構文。"},
+    {q:"He gave the money to ___ he thought was in need.",ja:"彼は困っていると思う人に金を渡した。",c:["whoever","whomever","whichever","whatever"],a:0,k:"<mark>連鎖関係代名詞</mark>:he thought は挿入。was の主語なので whoever(主格)。to の目的格に釣られない。"},
+    {q:"There is no rule ___ has exceptions.",ja:"例外のない規則はない。",c:["but","that not","which not","what"],a:0,k:"否定を含む関係代名詞 <mark>but</mark>=that 〜 not。二重否定で「例外のない規則はない」。"},
+    {q:"He climbed to the top, ___ he could see the whole city.",ja:"彼は頂上に登り、そこから街全体を見渡せた。",c:["from where","where from","which","from that"],a:0,k:"<mark>前置詞 + 関係副詞 where</mark>=「そこから」。非制限用法で場所を受ける。"},
+    {q:"She married a man ___ she believed was rich.",ja:"彼女は金持ちだと信じていた男と結婚した。",c:["who","whom","whose","which"],a:0,k:"連鎖関係代名詞:she believed は挿入。was の主語で<mark>who</mark>。whom を選ばせる難関頻出の引っかけ。"},
+    {t:"s",ja:"彼はいわゆる歩く辞書だ。",ans:["He","is","what","is","called","a","walking","dictionary."],k:"<mark>what is called</mark>=「いわゆる」。= what we call。"},
+  ]},
+  conjunction:{name:"接続詞",qs:[
+    {q:"It was not ___ yesterday that I heard the news.",ja:"昨日になって初めてその知らせを聞いた。",c:["since","until","before","when"],a:1,k:"<mark>It is not until 〜 that …</mark>=「〜して初めて…する」。強調構文の頻出形。"},
+    {q:"Speak louder ___ everyone can hear you.",ja:"みんなに聞こえるように大きな声で話しなさい。",c:["in case","so that","unless","even if"],a:1,k:"<mark>so that + S + can/will</mark>=「〜するように」(目的)。"},
+    {q:"You'll miss the bus ___ you leave right now.",ja:"今すぐ出ないとバスに乗り遅れるよ。",c:["if","unless","in case","as long as"],a:1,k:"<mark>unless</mark>=「〜しない限り」= if 〜 not。"},
+    {q:"Take an umbrella with you ___ it rains.",ja:"雨が降るといけないから傘を持って行きなさい。",c:["so that","in case","unless","now that"],a:1,k:"<mark>in case + S + V</mark>=「〜する場合に備えて」。"},
+    {q:"___ I know, he has never broken his promise.",ja:"私の知る限り、彼は約束を破ったことがない。",c:["As long as","As far as","So long as","By the time"],a:1,k:"<mark>as far as</mark>=程度・範囲の限界「〜する限り(では)」/ as long as=条件・時間「〜する限りは」。"},
+    {q:"Not only he ___ also his parents were invited.",ja:"彼だけでなく両親も招待された。",c:["and","but","or","so"],a:1,k:"<mark>not only A but (also) B</mark>=「AだけでなくBも」。動詞はBに一致。"},
+    {q:"___ he was very tired, he kept on working.",ja:"とても疲れていたが、彼は働き続けた。",c:["Despite","Although","Because","However"],a:1,k:"<mark>although + S + V</mark>(接続詞)/ despite + 名詞(前置詞)。後ろの形で判断する。"},
+    {q:"Now ___ you are here, let's start the meeting.",ja:"あなたが来たのだから、会議を始めよう。",c:["that","when","which","if"],a:0,k:"<mark>now that + S + V</mark>=「今や〜だから」。理由を表す接続詞。"},
+    {q:"I wonder ___ he will come to the party or not.",ja:"彼がパーティーに来るかどうかと思う。",c:["whether","what","which","that"],a:0,k:"「〜か<mark>どうか</mark>」= whether [if]。or not を直後に置けるのは whether のみ。"},
+    {q:"It won't be long ___ we meet again.",ja:"まもなく私たちはまた会えるだろう。",c:["before","until","since","when"],a:0,k:"<mark>It won't be long before 〜</mark>=「まもなく〜するだろう」。before 節は現在形。"},
+    {q:"___ is often the case with him, he was late again.",ja:"彼にはよくあることだが、また遅刻した。",c:["As","Which","What","It"],a:0,k:"<mark>as is often the case with 〜</mark>=「〜にはよくあることだが」。as は主節全体を先行詞とする擬似関係代名詞。"},
+    {q:"___ he saw the police officer, he ran away.",ja:"警官を見た瞬間、彼は逃げ出した。",c:["The moment","While","During","Until"],a:0,k:"<mark>the moment [instant] + S + V</mark>= as soon as=「〜するとすぐに」。名詞句が接続詞の働きをする。"},
+    {q:"He was ___ tired that he fell asleep at once.",ja:"彼はとても疲れていたので、すぐに眠ってしまった。",c:["so","such","too","very"],a:0,k:"<mark>so + 形容詞 + that 節</mark>=「とても〜なので…」。such は such a + 形容詞 + 名詞 + that の形。"},
+    {q:"Make a note of it ___ you should forget.",ja:"忘れるといけないから、それをメモしておきなさい。",c:["lest","unless","until","if"],a:0,k:"<mark>lest S (should) do</mark>=「〜しないように」(堅い表現)。lest 自体に否定の意味を含む。"},
+    {q:"Both my brother ___ I are fond of music.",ja:"兄も私も音楽が好きだ。",c:["and","or","but","nor"],a:0,k:"<mark>both A and B</mark>=「AもBも両方」。動詞は複数扱い。"},
+    {q:"Either you or he ___ responsible for the mistake.",ja:"君か彼のどちらかがそのミスの責任を負う。",c:["is","are","were","have"],a:0,k:"<mark>either A or B</mark> では動詞は<mark>Bに一致</mark>(近接の原則)。he なので is。"},
+    {q:"He is not a scholar ___ a journalist.",ja:"彼は学者ではなくジャーナリストだ。",c:["but","and","or","so"],a:0,k:"<mark>not A but B</mark>=「AではなくB」。"},
+    {q:"I had hardly sat down ___ the phone rang.",ja:"座るか座らないかのうちに電話が鳴った。",c:["when","than","that","as"],a:0,k:"<mark>had hardly [scarcely] done 〜 when [before] …</mark>=「〜するやいなや…」。"},
+    {q:"No sooner had he arrived ___ he began to complain.",ja:"彼は着くやいなや不平を言い始めた。",c:["than","when","that","as"],a:0,k:"<mark>No sooner had S done than …</mark>=「〜するやいなや…」。no sooner には than が対応。"},
+    {q:"Study hard, ___ you will fail the exam.",ja:"一生懸命勉強しなさい、さもないと試験に落ちるよ。",c:["or","and","but","so"],a:0,k:"<mark>命令文 + or</mark>=「〜しなさい、さもないと」。命令文 + and=「〜すれば」。"},
+    {q:"Work hard, ___ you will succeed.",ja:"一生懸命働きなさい、そうすれば成功する。",c:["and","or","but","for"],a:0,k:"<mark>命令文 + and</mark>=「〜しなさい、そうすれば」。"},
+    {q:"He was tired, ___ he kept on working.",ja:"彼は疲れていたが、働き続けた。",c:["but","and","so","for"],a:0,k:"逆接の等位接続詞 <mark>but</mark>。although(接続詞)なら文頭で従属節を作る。"},
+    {q:"I stayed home ___ it was raining.",ja:"雨が降っていたので家にいた。",c:["because","though","while","unless"],a:0,k:"理由の <mark>because + S + V</mark>。because of は名詞を取る。"},
+    {q:"___ he is young, he is very wise.",ja:"彼は若いが、とても賢い。",c:["Though","Because","So","Unless"],a:0,k:"譲歩の <mark>though [although] + S + V</mark>=「〜だけれども」。"},
+    {t:"s",ja:"家を出るとすぐに雨が降り出した。",ans:["Hardly","had","I","left","home","when","it","began","to","rain."],k:"<mark>Hardly had S 過去分詞 〜 when …</mark>=「〜するとすぐに…」。否定語文頭で<mark>倒置</mark>。"},
+  ]},
+  preposition:{name:"前置詞",qs:[
+    {q:"___ the heavy rain, the game was not called off.",ja:"大雨にもかかわらず、試合は中止されなかった。",c:["Although","Despite","However","Because of"],a:1,k:"<mark>despite = in spite of</mark>+名詞。although は接続詞なので後ろは S + V。"},
+    {q:"He fell asleep ___ the meeting.",ja:"彼は会議の間に眠ってしまった。",c:["while","during","when","for"],a:1,k:"<mark>during + 名詞</mark> / while + S + V。「特定の期間中」は during。"},
+    {q:"I met an old friend of mine ___ my way to school.",ja:"学校へ行く途中で旧友に会った。",c:["in","on","at","by"],a:1,k:"<mark>on one's way to 〜</mark>=「〜へ行く途中で」。"},
+    {q:"The report must be finished ___ two days.",ja:"レポートは2日以内に仕上げなければならない。",c:["by","until","within","during"],a:2,k:"<mark>within + 期間</mark>=「〜以内に」。by は「期限の時点」を取る。"},
+    {q:"___ his salary, he receives a housing allowance.",ja:"給料に加えて、彼は住宅手当を受け取っている。",c:["Beside","Besides","Except","Instead of"],a:1,k:"<mark>besides</mark>=「〜に加えて」/ beside=「〜のそばに」。1字違いに注意。"},
+    {q:"To my ___ , he passed the difficult exam.",ja:"驚いたことに、彼はその難関試験に合格した。",c:["surprise","surprising","surprised","surprises"],a:0,k:"<mark>to one's + 感情名詞</mark>=「(人)が〜したことに」。to my surprise / joy / disappointment。"},
+    {q:"She was born ___ the morning of May 5.",ja:"彼女は5月5日の朝に生まれた。",c:["in","on","at","by"],a:1,k:"in the morning が基本だが、<mark>特定の日の朝は on</mark>:on the morning of 〜。"},
+    {q:"He grabbed me ___ the arm.",ja:"彼は私の腕をつかんだ。",c:["by","at","on","with"],a:0,k:"<mark>動詞 + 人 + by the + 体の部分</mark>:catch [take / grab] 人 by the arm。the を使う点にも注意。"},
+    {q:"___ my opinion, this plan will not work.",ja:"私の意見では、この計画はうまくいかないだろう。",c:["In","On","At","For"],a:0,k:"<mark>in my opinion</mark>=「私の意見では」。in one's view も同じ。"},
+    {q:"He is above ___ lies.",ja:"彼は嘘をつくような人ではない。",c:["telling","to tell","tell","told"],a:0,k:"<mark>be above doing</mark>=「〜するような人ではない・〜を恥とする」。前置詞 above の後は動名詞。"},
+    {q:"The population of Tokyo is very large compared ___ that of Osaka.",ja:"東京の人口は大阪と比べて非常に多い。",c:["with","against","for","at"],a:0,k:"<mark>compared with [to] 〜</mark>=「〜と比べて」。compare A with [to] B の分詞形。"},
+    {q:"Are you for or ___ the new plan?",ja:"新しい計画に賛成ですか、反対ですか。",c:["against","opposite","off","versus"],a:0,k:"<mark>for=賛成 / against=反対</mark>。be for [against] 〜 で覚える。"},
+    {q:"___ your advice, I was able to succeed.",ja:"あなたの助言のおかげで、成功できた。",c:["Thanks to","Because","Despite","Instead of"],a:0,k:"<mark>thanks to + 名詞</mark>=「〜のおかげで」。= owing to / due to。because は接続詞なので S + V が必要。"},
+    {q:"I have known him ___ many years.",ja:"私は彼を長年知っている。",c:["for","since","during","by"],a:0,k:"<mark>for + 期間の長さ</mark> / since + 起点。many years は長さなので for。"},
+    {q:"The train was delayed ___ the heavy snow.",ja:"大雪のせいで列車が遅れた。",c:["owing to","although","because","in spite of"],a:0,k:"<mark>owing to + 名詞</mark>=「〜のために」(= due to / because of)。理由。"},
+    {q:"She is superior to others ___ mathematics.",ja:"彼女は数学において他より優れている。",c:["in","at","on","for"],a:0,k:"<mark>in + 分野</mark>=「〜の点で」。be superior to 〜 in …。"},
+    {q:"He did the job ___ his own.",ja:"彼はその仕事を独力でやった。",c:["on","by","for","with"],a:0,k:"<mark>on one's own</mark>=「独力で・自分だけで」(= by oneself)。"},
+    {q:"Everything went ___ according to plan.",ja:"すべてが計画通りに順調に進んだ。",c:["smoothly","smooth","for smooth","in smooth"],a:0,k:"<mark>according to 〜</mark>=「〜に従って・〜によれば」。ここは動詞 went を修飾する副詞 smoothly。"},
+    {q:"He was absent from school ___ account of illness.",ja:"彼は病気のため学校を欠席した。",c:["on","by","for","in"],a:0,k:"<mark>on account of + 名詞</mark>=「〜の理由で」。"},
+    {q:"He is proud ___ his son's achievement.",ja:"彼は息子の功績を誇りに思っている。",c:["of","for","with","at"],a:0,k:"<mark>be proud of 〜</mark>=「〜を誇りに思う」。"},
+    {q:"She is married ___ a doctor.",ja:"彼女は医者と結婚している。",c:["to","with","for","of"],a:0,k:"状態を表す <mark>be married to 〜</mark>。with は不可。"},
+    {q:"This book is different ___ the one I read before.",ja:"この本は以前読んだものと違う。",c:["from","with","to","than"],a:0,k:"<mark>be different from 〜</mark>。"},
+    {q:"I'm not familiar ___ this area.",ja:"この地域には詳しくない。",c:["with","to","of","for"],a:0,k:"<mark>be familiar with 〜</mark>=「〜をよく知っている」。"},
+    {q:"He is capable ___ doing the job alone.",ja:"彼は一人でその仕事をやり遂げる能力がある。",c:["of","to","for","in"],a:0,k:"<mark>be capable of doing</mark>=「〜する能力がある」。"},
+    {q:"The town is famous ___ its beautiful scenery.",ja:"その町は美しい景色で有名だ。",c:["for","as","to","of"],a:0,k:"<mark>be famous for 〜</mark>=「〜で有名」/ be famous as=「〜として有名」。"},
+    {q:"She is fond ___ playing tennis.",ja:"彼女はテニスをするのが好きだ。",c:["of","in","with","to"],a:0,k:"<mark>be fond of doing</mark>=「〜が好きだ」。"},
+    {q:"Water consists ___ hydrogen and oxygen.",ja:"水は水素と酸素から成る。",c:["of","in","with","from"],a:0,k:"<mark>consist of 〜</mark>=「〜から成る」。"},
+    {q:"He is absorbed ___ his research.",ja:"彼は研究に没頭している。",c:["in","on","at","with"],a:0,k:"<mark>be absorbed in 〜</mark>=「〜に夢中だ」。"},
+    {q:"I'm looking forward ___ seeing you.",ja:"あなたに会うのを楽しみにしている。",c:["to","for","at","of"],a:0,k:"<mark>look forward to doing</mark>。to は前置詞。"},
+    {q:"He succeeded ___ passing the exam.",ja:"彼は試験に合格した。",c:["in","to","at","for"],a:0,k:"<mark>succeed in doing</mark>=「〜に成功する」/ succeed to=「〜を継承する」。"},
+    {q:"She was engaged ___ writing a novel.",ja:"彼女は小説を書くことに従事していた。",c:["in","on","with","at"],a:0,k:"<mark>be engaged in 〜</mark>=「〜に従事している」/ be engaged to=「〜と婚約している」。"},
+    {t:"s",ja:"その試合は雨のために延期された。",ans:["The","game","was","put","off","because","of","the","rain."],k:"<mark>put off</mark>=延期する(= postpone)。<mark>because of + 名詞</mark>=「〜のために」。"},
+  ]},
+  verbusage:{name:"動詞の語法",qs:[
+    {q:"We ___ the problem for two hours yesterday.",ja:"昨日その問題を2時間議論した。",c:["discussed","discussed about","talked","argued about to"],a:0,k:"discuss は<mark>他動詞</mark>=前置詞不要(marry, enter, approach, resemble, attend も)。"},
+    {q:"She ___ a rich businessman last year.",ja:"彼女は昨年、実業家と結婚した。",c:["married with","married to","married","got married with"],a:2,k:"marry は他動詞。状態なら be married <mark>to</mark>。with は不可。"},
+    {q:"Can I ___ your dictionary for a while?",ja:"少しの間、辞書を借りてもいい?",c:["borrow","lend","rent","hire"],a:0,k:"<mark>borrow</mark>=無料で借りる / lend=貸す / rent=有料。"},
+    {q:"Prices have ___ sharply over the past year.",ja:"この1年で物価が急騰した。",c:["raised","risen","rose","arisen"],a:1,k:"<mark>rise-rose-risen</mark>=自動詞「上がる」。raise は他動詞。"},
+    {q:"He ___ me that the meeting had been canceled.",ja:"彼は会議の中止を私に伝えた。",c:["said","spoke","told","talked"],a:2,k:"<mark>tell + 人 + that節</mark>。say to 人 / speak・talk は自動詞。"},
+    {q:"The doctor suggested that he ___ a rest.",ja:"医者は彼に休養を勧めた。",c:["takes","took","take","would take"],a:2,k:"提案・要求の that 節は<mark>動詞の原形</mark>(または should + 原形)。"},
+    {q:"The man robbed her ___ her bag.",ja:"男は彼女からバッグを奪った。",c:["from","of","off","with"],a:1,k:"<mark>rob + 人 + of + 物</mark>。deprive / cure A of B も同型。"},
+    {q:"Please ___ me know if you have any questions.",ja:"質問があれば知らせてください。",c:["make","get","let","have"],a:2,k:"<mark>let + O + 原形</mark>=許可。let me know は定型。"},
+    {q:"He ___ on the grass and looked up at the sky.",ja:"彼は芝生に横になり、空を見上げた。",c:["lay","laid","lied","lain"],a:0,k:"lie(横になる)の過去形は <mark>lay</mark>。lie-lay-lain(自動詞)/ lay-laid-laid(他動詞:置く)/ lie-lied-lied(嘘をつく)。"},
+    {q:"The committee consists ___ ten members.",ja:"その委員会は10人のメンバーから成る。",c:["of","in","with","by"],a:0,k:"<mark>consist of 〜</mark>=「〜から成る」(= be made up of)。consist in 〜=「〜にある(本質)」と区別。"},
+    {q:"He kindly explained ___ how to use the machine.",ja:"彼は親切にも機械の使い方を私に説明してくれた。",c:["me","to me","for me","my"],a:1,k:"explain は<mark>第4文型不可</mark>:explain + <mark>to 人</mark> + 事柄。suggest / propose / introduce も同じ。"},
+    {q:"I hope ___ you again soon.",ja:"すぐにまたお会いできることを願っています。",c:["to see","seeing","see","you seeing"],a:0,k:"<mark>hope to do</mark>。hope 人 to do は不可(want / would like なら可)。"},
+    {q:"The school provides students ___ free lunches.",ja:"その学校は生徒に無料の昼食を提供している。",c:["with","for","to","of"],a:0,k:"<mark>provide A with B</mark>=「AにBを供給する」。= provide B for A。supply / present も同型。"},
+    {q:"This song reminds me ___ my school days.",ja:"この歌を聞くと学生時代を思い出す。",c:["of","to","with","about"],a:0,k:"<mark>remind A of B</mark>=「AにBを思い出させる」。inform A of B(知らせる)も同型。"},
+    {q:"I apologized ___ him for being late.",ja:"遅刻したことを彼に謝った。",c:["to","for","with","at"],a:0,k:"<mark>apologize to 人 for 事柄</mark>。apologize は自動詞なので前置詞が必要。"},
+    {q:"Would you please ___ me a favor?",ja:"お願いを聞いていただけますか。",c:["do","make","take","give"],a:0,k:"<mark>do 人 a favor</mark>=「頼みを聞く」。make a favor は誤り。"},
+    {q:"He owes his success ___ his hard work.",ja:"彼の成功は勤勉のおかげだ。",c:["to","for","on","with"],a:0,k:"<mark>owe A to B</mark>=「AはBのおかげである」。I owe what I am to my parents 等。"},
+    {q:"You should ___ your teacher for advice.",ja:"先生に助言を求めるべきだ。",c:["consult","consult with about","consult to","consult for"],a:0,k:"<mark>consult + 人</mark>=「(専門家)に相談する」。他動詞なので前置詞不要。"},
+    {q:"The plan didn't ___ well.",ja:"その計画はうまくいかなかった。",c:["work out","work up","make out","turn up"],a:0,k:"<mark>work out</mark>=(物事が)うまくいく・(問題を)解決する。"},
+    {q:"I couldn't ___ him from his twin brother.",ja:"彼を双子の兄弟と見分けられなかった。",c:["tell","say","speak","talk"],a:0,k:"<mark>tell A from B</mark>=「AとBを見分ける」(= distinguish A from B)。"},
+    {q:"Please ___ your shoes before entering the room.",ja:"部屋に入る前に靴を脱いでください。",c:["take off","put off","take out","put out"],a:0,k:"<mark>take off</mark>=(衣類・靴を)脱ぐ⇔ put on=着る。put off=延期する と混同しない。"},
+    {q:"Please ___ me at the station at six.",ja:"6時に駅で私を迎えに来てください。",c:["pick up","pick","take up","catch up"],a:0,k:"<mark>pick 人 up</mark>=(車で)迎えに行く。代名詞は pick と up の間に置く。"},
+    {q:"He ___ smoking last month.",ja:"彼は先月タバコをやめた。",c:["gave up","gave in","gave off","gave away"],a:0,k:"<mark>give up doing</mark>=やめる。give in=屈する、give off=(におい)を放つ。"},
+    {q:"I'm looking ___ my glasses. Have you seen them?",ja:"眼鏡を探しているんだ。見なかった?",c:["for","after","into","up"],a:0,k:"<mark>look for 〜</mark>=探す。look after=世話する、look into=調査する。"},
+    {q:"Would you ___ me a favor?",ja:"お願いを聞いてくれませんか。",c:["do","make","take","give"],a:0,k:"<mark>do 人 a favor</mark>=頼みを聞く。make は不可。"},
+    {q:"He ___ his promise and didn't come.",ja:"彼は約束を破って来なかった。",c:["broke","destroyed","cut","lost"],a:0,k:"「約束を破る」= <mark>break one's promise</mark>⇔ keep one's promise。"},
+    {q:"The medicine will ___ you good.",ja:"その薬はあなたによく効くだろう。",c:["do","make","give","take"],a:0,k:"<mark>do 人 good</mark>=「(人)のためになる・効く」⇔ do 人 harm。"},
+    {q:"He ___ his father in appearance.",ja:"彼は外見が父親に似ている。",c:["resembles","resembles to","is resembled","resembles with"],a:0,k:"resemble は<mark>他動詞</mark>(受動態・進行形不可):resemble + 人。"},
+    {q:"She ___ her baby to sleep.",ja:"彼女は赤ん坊を寝かしつけた。",c:["put","made","let","had"],a:0,k:"<mark>put 人 to sleep</mark>=寝かしつける。put 〜 to use(利用する)など put + O + to + 名詞。"},
+    {q:"We ___ him as our leader.",ja:"私たちは彼をリーダーとみなしている。",c:["regard","think","consider as","look"],a:0,k:"<mark>regard A as B</mark>=AをBとみなす(= look on A as B / think of A as B)。"},
+    {q:"He ___ me of my late father.",ja:"彼を見ると亡き父を思い出す。",c:["reminds","remembers","memorizes","recalls"],a:0,k:"<mark>remind A of B</mark>=AにBを思い出させる。remember(自分が覚えている)と区別。"},
+    {q:"They ___ him with stealing the money.",ja:"彼らは彼を金を盗んだとして責めた。",c:["accused","blamed","charged","criticized"],a:2,k:"<mark>charge A with B</mark>=BのことでAを告発する。accuse A of B と混同注意。"},
+    {q:"I ___ you for your success.",ja:"あなたの成功を祝福します。",c:["congratulate","celebrate","admire","praise"],a:0,k:"<mark>congratulate 人 on 事</mark>=(人)を祝う ⇔ celebrate + 出来事(祝う)。目的語が人か物かで使い分け。"},
+    {q:"Nothing can ___ him from studying abroad.",ja:"何も彼の留学を思いとどまらせることはできない。",c:["prevent","protect","prohibit","forbid"],a:0,k:"<mark>prevent 人 from doing</mark>=(人)が〜するのを妨げる。"},
+    {q:"He ___ his son to become a doctor.",ja:"彼は息子が医者になることを望んだ。",c:["wanted","hoped","wished for","expected of"],a:0,k:"<mark>want 人 to do</mark>。hope 人 to do は不可(hope that S V か hope to do)。"},
+    {t:"s",ja:"窓を開けていただけませんか。",ans:["Would","you","mind","opening","the","window?"],k:"<mark>Would you mind doing?</mark>=依頼の丁寧表現。mind の目的語は動名詞。"},
+  ]},
+  adjadv:{name:"形容詞・副詞の語法",qs:[
+    {q:"___ all the students passed the examination.",ja:"ほとんどすべての生徒が試験に合格した。",c:["Almost","Most","Almost of","The most"],a:0,k:"<mark>almost は副詞</mark>なので almost all (the) + 名詞。Most students / Most of the students とも言えるが Almost students は不可。"},
+    {q:"There were ___ people in the park because of the rain.",ja:"雨のため公園にはほとんど人がいなかった。",c:["a few","few","little","a little"],a:1,k:"<mark>few</mark>=「ほとんどない」(可算・否定的)/ a few=「少しはある」。people は可算。"},
+    {q:"The fish on the plate was still ___ .",ja:"皿の上の魚はまだ生きていた。",c:["live","living","alive","lively"],a:2,k:"<mark>alive</mark> は叙述用法(補語)専用。名詞修飾は live / living。"},
+    {q:"They went back to their ___ rooms.",ja:"彼らはそれぞれの部屋に戻った。",c:["respectable","respectful","respective","respected"],a:2,k:"<mark>respective</mark>=それぞれの / respectable=立派な / respectful=礼儀正しい。紛らわしい形容詞の代表格。"},
+    {q:"I have seen this movie before. It's an ___ story.",ja:"想像上の物語だ。",c:["imaginary","imaginative","imaginable","imagining"],a:0,k:"<mark>imaginary</mark>=想像上の / imaginative=想像力豊かな / imaginable=想像しうる。"},
+    {q:"He has been studying ___ hard for the exam ___ .",ja:"彼は最近、試験に向けてとても熱心に勉強している。",c:["hard / late","hardly / lately","hard / lately","hardly / late"],a:2,k:"<mark>hard</mark>=熱心に / hardly=ほとんど〜ない。<mark>lately</mark>=最近 / late=遅く。-ly で意味が変わる副詞。"},
+    {q:"He is ___ to pass the entrance exam.",ja:"彼は入試に合格しそうだ。",c:["likely","possible","probable","maybe"],a:0,k:"<mark>人が主語で「〜しそうだ」は be likely to do</mark>。possible / probable は人を主語にできない。"},
+    {q:"She is very ___ to criticism.",ja:"彼女は批判にとても敏感だ。",c:["sensible","sensitive","sensory","sentimental"],a:1,k:"<mark>sensitive</mark>=敏感な / sensible=分別のある。-ible / -itive の意味の違いに注意。"},
+    {q:"This car is very ___ ; it uses little fuel.",ja:"この車はとても経済的だ。燃料をほとんど使わない。",c:["economic","economical","economy","economics"],a:1,k:"<mark>economical</mark>=経済的な・節約になる / economic=経済(学)の。"},
+    {q:"A large ___ of information is available on the Internet.",ja:"インターネットでは大量の情報が入手できる。",c:["number","amount","deal","score"],a:1,k:"<mark>不可算名詞には amount</mark>(a large amount of)/ 可算名詞には number(a large number of)。"},
+    {q:"He is old ___ to drive a car.",ja:"彼は車を運転できる年齢だ。",c:["enough","too","so","very"],a:0,k:"<mark>形容詞 + enough + to do</mark>。enough は形容詞・副詞の<mark>後ろ</mark>に置く。"},
+    {q:"\"I can't swim.\" \"___ can I.\"",ja:"「泳げないんだ」「私も泳げない」",c:["Neither","So","Either","Too"],a:0,k:"否定文への同調は <mark>Neither [Nor] + (助)動詞 + S</mark>。肯定文なら So + (助)動詞 + S。"},
+    {q:"The baby fell ___ in five minutes.",ja:"赤ん坊は5分で眠りに落ちた。",c:["asleep","sleeping","sleep","slept"],a:0,k:"<mark>fall asleep</mark>=「眠りに落ちる」。asleep / awake / alive などa-形容詞は叙述用法専用。"},
+    {q:"He is always ___ to elderly people.",ja:"彼はいつもお年寄りに思いやりがある。",c:["considerable","considerate","considering","considered"],a:1,k:"<mark>considerate</mark>=思いやりのある / considerable=かなりの。頻出の紛らわしいペア。"},
+    {q:"The medicine had no effect. It was ___ useless.",ja:"その薬は効果がなかった。全く役に立たなかった。",c:["quite","very","too","much"],a:0,k:"<mark>quite + 状態を表さない形容詞</mark>=「全く」。very は useless のような絶対的な語を強めにくい。"},
+    {q:"There is ___ furniture in the new room.",ja:"新しい部屋には家具がほとんどない。",c:["little","few","a few","many"],a:0,k:"furniture は<mark>不可算</mark>なので little(ほとんどない)。few は可算名詞に使う。"},
+    {q:"I have ___ money, so I can buy the ticket.",ja:"お金が少しあるので、チケットが買える。",c:["a little","little","few","a few"],a:0,k:"<mark>a little</mark>=「少しはある」(肯定的)。money は不可算。"},
+    {q:"He is by no ___ satisfied with the result.",ja:"彼はその結果に決して満足していない。",c:["means","way","time","chance"],a:0,k:"<mark>by no means</mark>=「決して〜ない」(強い否定)。= not 〜 at all。"},
+    {q:"The concert was ___ wonderful.",ja:"そのコンサートは実に素晴らしかった。",c:["truly","true","truth","truthful"],a:0,k:"形容詞 wonderful を修飾するので<mark>副詞 truly</mark>。true(形)は名詞を修飾。"},
+    {q:"He gave me some ___ advice about my career.",ja:"彼は私の進路について有益な助言をくれた。",c:["valuable","invaluable","valueless","priceless"],a:0,k:"<mark>valuable</mark>=価値のある / invaluable=計り知れないほど貴重な / valueless=無価値な。紛らわしい派生語。"},
+    {q:"The two brothers are quite ___ in character.",ja:"その二人の兄弟は性格がかなり違う。",c:["different","various","several","diverse"],a:0,k:"be <mark>different</mark> in 〜=「〜の点で異なる」。various(いろいろな)は複数名詞を修飾。"},
+    {q:"It is ___ that he will win the election.",ja:"彼が選挙に勝つ可能性が高い。",c:["probable","likely to","possible for","able"],a:0,k:"<mark>It is probable that S V</mark>。probable は人を主語にできない(× He is probable to win)。"},
+    {q:"I'm ___ of snakes.",ja:"私は蛇が怖い。",c:["afraid","scary","frightening","fearful to"],a:0,k:"<mark>be afraid of 〜</mark>=「〜を恐れる」。scary / frightening は「(物が)怖い」。"},
+    {q:"He is ___ in three languages.",ja:"彼は3か国語に堪能だ。",c:["fluent","fluently","fluency","flowing"],a:0,k:"<mark>be fluent in 〜</mark>=「〜が流暢だ」。be 動詞の後は形容詞 fluent。"},
+    {q:"Are you ___ with this software?",ja:"このソフトに詳しいですか。",c:["familiar","familiarity","familiarly","famous"],a:0,k:"<mark>be familiar with 〜</mark>=「〜をよく知っている」/ be familiar to 人=「(人)によく知られている」。"},
+    {q:"This information is ___ to everyone.",ja:"この情報は誰でも入手できる。",c:["available","possible","capable","convenient"],a:0,k:"<mark>be available to [for] 〜</mark>=「(物が)入手・利用できる」。"},
+    {q:"He was ___ enough to lend me the money.",ja:"彼は親切にもお金を貸してくれた。",c:["kind","kindly","kindness","kinder"],a:0,k:"形容詞 + <mark>enough to do</mark>。enough は形容詞の後ろ。"},
+    {q:"The room was ___ empty when I entered.",ja:"入ったとき部屋はほとんど空だった。",c:["almost","most","mostly","hardly"],a:0,k:"<mark>almost + 形容詞</mark>=「ほとんど〜」。mostly=「たいてい」で意味が違う。"},
+    {q:"He speaks English ___ .",ja:"彼は英語をとても上手に話す。",c:["very well","very good","good","well good"],a:0,k:"動詞 speaks を修飾するのは<mark>副詞 well</mark>。good は形容詞。"},
+    {q:"She is ___ than her sister.",ja:"彼女は妹より2歳年上だ。",c:["two years senior","senior by two years old","two years elder","older two years"],a:0,k:"<mark>senior to 〜 by 差</mark> または two years senior to 〜。senior は to を取る。"},
+    {q:"There were ___ people at the concert.",ja:"コンサートには思ったより少ない人しかいなかった。",c:["fewer","less","little","least"],a:0,k:"可算名詞 people には <mark>fewer</mark>(few の比較級)。less は不可算名詞に使う。"},
+    {q:"I have ___ time to finish the work.",ja:"その仕事を終える時間がほとんどない。",c:["little","few","a little","a few"],a:0,k:"time は不可算+否定的なので <mark>little</mark>(ほとんどない)。"},
+    {t:"s",ja:"今、お金をほとんど持ち合わせていない。",ans:["I","have","hardly","any","money","with","me","now."],k:"<mark>hardly any 〜</mark>=「ほとんど〜ない」。hardly は一般動詞の前・be動詞や助動詞の後に置く。"},
+  ]},
+  noun:{name:"名詞・代名詞",qs:[
+    {q:"He gave me two pieces of ___ .",ja:"彼は私に2つ助言をくれた。",c:["advices","advice","an advice","the advices"],a:1,k:"advice は<mark>不可算名詞</mark>。数えるときは a piece of / two pieces of。furniture, information, news も同様。"},
+    {q:"I don't like this shirt. Show me ___ .",ja:"このシャツは好みではない。別のを見せてください。",c:["other","the other","another","others"],a:2,k:"不特定の「もう1つ別の物」=<mark>another</mark>。2つのうちの残り1つなら the other。"},
+    {q:"___ of the students in this class come from Tokyo.",ja:"このクラスの生徒の大半は東京出身だ。",c:["Almost","Most","The most","Most of"],a:1,k:"Most of the students か <mark>Most + 名詞</mark>。空所の後に of the があるので Most。"},
+    {q:"The climate of Japan is milder than ___ of England.",ja:"日本の気候はイングランドの気候より温暖だ。",c:["it","that","one","this"],a:1,k:"前出の <mark>the + 名詞の反復を避ける that</mark>(複数なら those)。climate の繰り返しを避ける。"},
+    {q:"There was a large ___ at the concert last night.",ja:"昨夜のコンサートには大勢の観客がいた。",c:["audience","customers","passengers","clients"],a:0,k:"<mark>audience</mark>=(集合的に)聴衆・観客。数の大小は large / small で表す。"},
+    {q:"Both of my parents are teachers, and ___ of them likes sports.",ja:"両親は2人とも教師で、どちらもスポーツが好きではない。",c:["both","either","neither","none"],a:2,k:"2者の全否定=<mark>neither</mark>。3者以上なら none。"},
+    {q:"I lost my pen, so I need to buy ___ .",ja:"ペンをなくしたので、(新しいのを)1本買う必要がある。",c:["it","one","that","this"],a:1,k:"<mark>one=同じ種類の不特定の物</mark>(a + 名詞)/ it=まさにその物。なくした物自体は買えないので one。"},
+    {q:"There are three routes to the top. You can take ___ of them.",ja:"頂上へのルートは3つある。どれを選んでもよい。",c:["either","any","both","neither"],a:1,k:"<mark>3つ以上から「どれでも」= any</mark>。2つなら either。"},
+    {q:"Please help ___ to the salad.",ja:"サラダをご自由にお取りください。",c:["yourself","you","your","yours"],a:0,k:"<mark>help oneself to 〜</mark>=「〜を自由に取って食べる」。再帰代名詞の慣用表現。"},
+    {q:"They have known ___ for more than twenty years.",ja:"彼らは20年以上の知り合いだ。",c:["each other","each one","themselves","one the other"],a:0,k:"<mark>each other / one another</mark>=「お互い」。代名詞なので動詞・前置詞の目的語として使う(副詞ではない)。"},
+    {q:"Some people like dogs, and ___ like cats.",ja:"犬が好きな人もいれば、猫が好きな人もいる。",c:["others","the other","another","other"],a:0,k:"<mark>Some 〜, others …</mark>=「〜な人もいれば、…な人もいる」。残り全部なら the others。"},
+    {q:"How ___ luggage are you going to take with you?",ja:"手荷物はどのくらい持って行くつもりですか。",c:["many","much","a lot","few"],a:1,k:"luggage [baggage] は<mark>不可算名詞</mark>=much で量を尋ねる。furniture, advice, information も同類。"},
+    {q:"The population of this city is very ___ .",ja:"この都市の人口はとても多い。",c:["large","many","much","crowded"],a:0,k:"population の大小は <mark>large / small</mark>。salary, income, audience も large / small を使う。"},
+    {q:"The department store was crowded with ___ .",ja:"デパートは買い物客で混雑していた。",c:["customers","guests","audiences","passengers"],a:0,k:"<mark>customer</mark>=店の客 / guest=招待客・宿泊客 / audience=聴衆 / passenger=乗客。「客」の使い分け。"},
+    {q:"He made ___ a rule to walk for an hour every day.",ja:"彼は毎日1時間歩くことを習慣にしている。",c:["it","that","this","one"],a:0,k:"<mark>形式目的語 it</mark>:make it a rule to do=「〜することにしている」。真目的語は to 不定詞。"},
+    {q:"Two thirds of the land ___ covered with forest.",ja:"その土地の3分の2は森林で覆われている。",c:["is","are","were","have"],a:0,k:"分数 of + 不可算名詞(land)は<mark>単数扱い</mark>。of の後の名詞に動詞を一致させる。"},
+    {q:"The number of students in this class ___ thirty.",ja:"このクラスの生徒数は30人だ。",c:["is","are","were","have been"],a:0,k:"<mark>the number of 〜(〜の数)は単数扱い</mark>⇔ a number of 〜(多くの〜)は複数扱い。"},
+    {q:"Every boy and girl ___ to bring a lunch.",ja:"どの少年少女もお弁当を持ってくることになっている。",c:["is","are","were","have"],a:0,k:"<mark>every + 単数名詞</mark>は単数扱い。and で結ばれても every が付くと単数。"},
+    {q:"He has three dogs; one is white and ___ are black.",ja:"彼は犬を3匹飼っていて、1匹は白で残りは黒だ。",c:["the others","the other","another","others"],a:0,k:"3匹のうち1匹以外の<mark>残り全部=the others</mark>。1匹だけ残るなら the other。"},
+    {q:"I have two brothers. One is a doctor and ___ is a lawyer.",ja:"兄弟が2人いる。1人は医者、もう1人は弁護士だ。",c:["the other","another","other","others"],a:0,k:"2つのうち残りの1つ=<mark>the other</mark>。"},
+    {q:"Please give me ___ to eat.",ja:"何か食べる物をください。",c:["something","anything","some","thing"],a:0,k:"肯定文で「何か」は <mark>something</mark>。something to eat の語順。"},
+    {q:"There is little water left, isn't ___ ?",ja:"水がほとんど残っていないよね?",c:["there","it","that","this"],a:0,k:"<mark>There is 〜 の付加疑問は there</mark> を主語に反復:isn't there?。"},
+    {q:"I need some paper. Do you have ___ ?",ja:"紙が必要だ。持っている?",c:["any","some","one","it"],a:0,k:"疑問文で「いくらか」は <mark>any</mark>。"},
+    {q:"He knows a lot of ___ about history.",ja:"彼は歴史について多くの知識を持っている。",c:["knowledge","knowledges","a knowledge","knowledgeable"],a:0,k:"knowledge は<mark>不可算名詞</mark>=複数形にしない。a lot of knowledge。"},
+    {t:"s",ja:"何か冷たい飲み物はいかがですか。",ans:["Would","you","like","something","cold","to","drink?"],k:"<mark>-thing + 形容詞 + to do</mark> の語順。形容詞は something の後ろに置く。"},
+  ]},
+  idiom:{name:"イディオム",qs:[
+    {q:"We arrived at the airport just ___ time for the flight.",ja:"フライトにちょうど間に合った。",c:["on","in","at","by"],a:1,k:"<mark>in time</mark>=間に合って / on time=時間通りに。"},
+    {q:"I'm looking forward to ___ from you soon.",ja:"お返事を楽しみにしています。",c:["hear","hearing","heard","be heard"],a:1,k:"look forward to の to は<mark>前置詞</mark>=動名詞。"},
+    {q:"You must hand in the report ___ Friday.",ja:"金曜までにレポートを提出せよ。",c:["until","by","till","during"],a:1,k:"<mark>by=期限</mark> / until=継続。"},
+    {q:"I couldn't help ___ when I saw his face.",ja:"彼の顔を見て笑わずにいられなかった。",c:["laugh","to laugh","laughing","laughed"],a:2,k:"<mark>cannot help doing</mark>=「〜せずにはいられない」= cannot help but do。"},
+    {q:"His success ___ how hard he works.",ja:"彼の成功は努力次第だ。",c:["depends on","depends","is depended","depends to"],a:0,k:"<mark>depend on</mark>。depend は自動詞。"},
+    {q:"This custom is quite different ___ ours.",ja:"この習慣は私たちのものと全く違う。",c:["with","to","from","of"],a:2,k:"<mark>be different from</mark>。"},
+    {q:"I ran ___ an old friend of mine at the station.",ja:"駅で偶然旧友に出くわした。",c:["into","over","after","out"],a:0,k:"<mark>run into 〜</mark>=偶然出会う(= come across)。run over=ひく、run after=追いかける。"},
+    {q:"She really ___ her mother in character.",ja:"彼女は性格が母親によく似ている。",c:["takes after","takes over","takes off","takes on"],a:0,k:"<mark>take after 〜</mark>=「(血縁者に)似ている」(= resemble)。take over=引き継ぐ、take off=離陸する・脱ぐ。"},
+    {q:"I can't ___ this noise any longer.",ja:"この騒音にはもう我慢できない。",c:["put up with","put off","come up to","put on with"],a:0,k:"<mark>put up with 〜</mark>=「〜を我慢する」(= stand / bear / tolerate)。"},
+    {q:"Everyone ___ him as a great leader.",ja:"誰もが彼を偉大なリーダーとして尊敬している。",c:["looks up to","looks down to","looks after to","looks into"],a:0,k:"<mark>look up to 〜</mark>=尊敬する(= respect)⇔ look down on 〜=見下す。"},
+    {q:"He worked overtime to ___ the lost time.",ja:"彼は失った時間を埋め合わせるために残業した。",c:["make up for","make out","make for","take up for"],a:0,k:"<mark>make up for 〜</mark>=「〜を埋め合わせる」(= compensate for)。make out=理解する。"},
+    {q:"They ___ the plan in spite of the difficulties.",ja:"彼らは困難にもかかわらず、その計画を実行した。",c:["carried out","carried on to","carried off to","carried away"],a:0,k:"<mark>carry out 〜</mark>=「〜を実行する」(= execute / conduct)。"},
+    {q:"It took her a long time to ___ the shock.",ja:"彼女がそのショックから立ち直るのに長い時間がかかった。",c:["get over","get along with","get up","get off"],a:0,k:"<mark>get over 〜</mark>=「(病気・ショック)を克服する・立ち直る」(= overcome / recover from)。"},
+    {q:"He broke the vase ___ , not by accident.",ja:"彼は偶然ではなく、わざと花瓶を割った。",c:["on purpose","in purpose","by purpose","for purpose"],a:0,k:"<mark>on purpose</mark>=「わざと」(= intentionally / deliberately)⇔ by accident [chance]=「偶然に」。"},
+    {q:"The meeting was called ___ because of the typhoon.",ja:"台風のため会議は中止になった。",c:["off","on","up","for"],a:0,k:"<mark>call off</mark>=中止する(= cancel)。call on=訪ねる、call for=要求する と区別。"},
+    {q:"You should ___ of bad habits like smoking.",ja:"喫煙のような悪い習慣は断つべきだ。",c:["get rid","get out","take off","give up on"],a:0,k:"<mark>get rid of 〜</mark>=「〜を取り除く・処分する」。"},
+    {q:"I ran ___ of gas on the way to the airport.",ja:"空港へ行く途中でガソリンが切れた。",c:["out","off","away","over"],a:0,k:"<mark>run out of 〜</mark>=「〜を使い果たす・〜が切れる」。"},
+    {q:"Please ___ care of yourself.",ja:"どうかお体を大切に。",c:["take","make","do","have"],a:0,k:"<mark>take care of 〜</mark>=「〜の世話をする・〜に気をつける」。"},
+    {q:"His new novel ___ my expectations.",ja:"彼の新作小説は私の期待に応えた。",c:["lived up to","looked up to","came up with","made up for"],a:0,k:"<mark>live up to 〜</mark>=「(期待・基準)に応える」。"},
+    {q:"I came ___ this old photo while cleaning my room.",ja:"部屋を掃除中にこの古い写真を偶然見つけた。",c:["across","over","up","into"],a:0,k:"<mark>come across 〜</mark>=偶然見つける・出会う(= run into)。"},
+    {q:"We had to ___ the meeting until next week.",ja:"会議を来週まで延期しなければならなかった。",c:["put off","put on","put out","put up"],a:0,k:"<mark>put off</mark>=延期する(= postpone)。"},
+    {q:"Please ___ the light before you leave.",ja:"出る前に電気を消してください。",c:["turn off","turn on","turn up","turn in"],a:0,k:"<mark>turn off</mark>=(電気・水)を消す・止める⇔ turn on。"},
+    {q:"He ___ a good idea at the meeting.",ja:"彼は会議でよい考えを思いついた。",c:["came up with","came across","kept up with","made up with"],a:0,k:"<mark>come up with 〜</mark>=(考えなど)を思いつく。"},
+    {q:"I can't ___ with his rude behavior.",ja:"彼の無礼な態度には我慢できない。",c:["put up","catch up","keep up","come up"],a:0,k:"<mark>put up with 〜</mark>=我慢する(= stand / bear / tolerate)。"},
+    {q:"She ___ her mother in appearance.",ja:"彼女は外見が母親に似ている。",c:["takes after","looks after","runs after","goes after"],a:0,k:"<mark>take after 〜</mark>=(血縁者に)似ている。"},
+    {q:"You should ___ your dictionary when you find a new word.",ja:"新しい単語を見つけたら辞書を引くべきだ。",c:["look up","look for","look into","look up to"],a:0,k:"<mark>look up 〜</mark>=(辞書などで)調べる。look up to=尊敬する。"},
+    {q:"Prices have gone ___ recently.",ja:"最近物価が上がった。",c:["up","on","off","over"],a:0,k:"<mark>go up</mark>=(物価などが)上がる⇔ go down。"},
+    {q:"The plan did not ___ as we had expected.",ja:"計画は期待通りには進まなかった。",c:["turn out","turn on","turn in","turn up"],a:0,k:"<mark>turn out (to be) 〜</mark>=結局〜になる・判明する。"},
+    {q:"I ___ my old friend at the airport by chance.",ja:"空港で偶然旧友に出くわした。",c:["ran into","ran out","ran over","ran after"],a:0,k:"<mark>run into 〜</mark>=偶然会う(= come across / bump into)。"},
+    {q:"He is ___ charge of the sales department.",ja:"彼は営業部を担当している。",c:["in","on","at","under"],a:0,k:"<mark>in charge of 〜</mark>=「〜を担当して・管理して」。"},
+    {q:"This word is ___ common use in daily conversation.",ja:"この語は日常会話でよく使われている。",c:["in","on","at","of"],a:0,k:"<mark>in use</mark>=使用されて。in common use=一般に使われて。"},
+    {q:"For the most ___ , his advice is helpful.",ja:"たいていの場合、彼の助言は役に立つ。",c:["part","time","case","deal"],a:0,k:"<mark>for the most part</mark>=「大部分は・たいてい」。"},
+    {q:"I ran ___ of money during my trip.",ja:"旅行中にお金が尽きた。",c:["out","off","away","short"],a:0,k:"<mark>run out of 〜</mark>=使い果たす。be short of 〜(不足している)も頻出。"},
+    {q:"The teacher told the students to ___ their textbooks.",ja:"先生は生徒に教科書を開くように言った。",c:["open","turn on","look up","take out"],a:0,k:"open=(本を)開く。put away=片付ける などと区別。"},
+    {q:"He was brought ___ by his grandparents.",ja:"彼は祖父母に育てられた。",c:["up","on","out","in"],a:0,k:"<mark>bring up 〜</mark>=育てる(= raise)。受動態 be brought up。"},
+    {q:"Please ___ your seatbelt.",ja:"シートベルトを締めてください。",c:["fasten","tie up","hold on","put up"],a:0,k:"機内アナウンスの定番。fasten your seatbelt。"},
+    {q:"The company ___ 100 new workers last year.",ja:"その会社は昨年100人の新規従業員を雇った。",c:["took on","took off","took up","took in"],a:0,k:"<mark>take on 〜</mark>=(人)を雇う・(仕事)を引き受ける。"},
+    {q:"I need to ___ my English before the trip.",ja:"旅行前に英語を磨き直す必要がある。",c:["brush up","clean up","make up","take up"],a:0,k:"<mark>brush up (on) 〜</mark>=(技能)をやり直して磨く。"},
+    {q:"He couldn't ___ the meaning of the word.",ja:"彼はその語の意味が理解できなかった。",c:["figure out","figure in","turn out","carry out"],a:0,k:"<mark>figure out 〜</mark>=理解する・解明する(= work out / make out)。"},
+    {q:"They decided to ___ the old system.",ja:"彼らは古いシステムを廃止することにした。",c:["do away with","do without","get away with","come up with"],a:0,k:"<mark>do away with 〜</mark>=廃止する(= abolish)。"},
+    {q:"We cannot ___ our smartphones these days.",ja:"最近スマホなしではやっていけない。",c:["do without","do away with","put up with","get over"],a:0,k:"<mark>do without 〜</mark>=「〜なしで済ます」。"},
+    {q:"He managed to ___ his mistake.",ja:"彼はどうにかミスをごまかして逃れた。",c:["get away with","get along with","get through","get over"],a:0,k:"<mark>get away with 〜</mark>=(罰を受けず)〜をうまくやり遂げる・ごまかす。"},
+    {q:"How are you ___ with your new colleagues?",ja:"新しい同僚とはうまくやっていますか。",c:["getting along","getting over","getting up","getting off"],a:0,k:"<mark>get along with 〜</mark>=(人)とうまくやる。"},
+    {t:"s",ja:"健康が富に勝ることは言うまでもない。",ans:["It","goes","without","saying","that","health","is","above","wealth."],k:"<mark>It goes without saying that 〜</mark>=「〜は言うまでもない」。= Needless to say。"},
+  ]},
+  emphasis:{name:"強調・倒置・語順",qs:[
+    {q:"It was ___ the park that I met her yesterday.",ja:"私が昨日彼女に会ったのは公園でだった。",c:["at","in","on","to"],a:0,k:"<mark>It is 〜 that …</mark> 強調構文。副詞句 at the park を強調。元の前置詞をそのまま残す。"},
+    {q:"___ did I dream of seeing you here.",ja:"ここであなたに会うとは夢にも思わなかった。",c:["Little","Few","Small","Rarely"],a:0,k:"否定的副詞 <mark>Little</mark> が文頭=<mark>倒置</mark>(did I dream)。"},
+    {q:"Never ___ such a beautiful sunset.",ja:"あんなに美しい夕日を見たことがない。",c:["have I seen","I have seen","I saw","did I saw"],a:0,k:"否定語 <mark>Never</mark> 文頭で倒置:have I seen(疑問文の語順)。"},
+    {q:"Not until he was thirty ___ to read.",ja:"彼は30歳になって初めて読み方を学んだ。",c:["did he learn","he learned","he did learn","learned he"],a:0,k:"<mark>Not until 〜</mark>が文頭に出ると主節が倒置:did he learn。"},
+    {q:"So tired ___ that he fell asleep instantly.",ja:"とても疲れていたので彼はすぐ眠った。",c:["was he","he was","did he","he did"],a:0,k:"<mark>So + 形容詞</mark>が文頭に出ると倒置:So tired was he 〜。"},
+    {q:"Only then ___ the truth.",ja:"そのとき初めて彼は真実に気づいた。",c:["did he realize","he realized","he did realize","realized he"],a:0,k:"<mark>Only + 副詞</mark>が文頭で倒置:Only then did he realize 〜。"},
+    {q:"Here ___ !",ja:"ほら、バスが来た!",c:["comes the bus","the bus comes","does the bus come","the bus does come"],a:0,k:"<mark>Here / There + 動詞 + 名詞主語</mark>の完全倒置。主語が代名詞なら Here it comes。"},
+    {q:"He is ___ a kind man that everyone likes him.",ja:"彼はとても親切なので皆に好かれる。",c:["such","so","very","too"],a:0,k:"<mark>such a + 形容詞 + 名詞 + that</mark>。so なら so kind a man that の語順。"},
+    {q:"No matter ___ hard it is, I will do it.",ja:"どんなに難しくても、私はやる。",c:["how","what","which","that"],a:0,k:"<mark>No matter how + 形容詞/副詞</mark>=「どんなに〜でも」(= however)。"},
+    {q:"It is not what you say but ___ you do that matters.",ja:"大切なのは言うことではなく行うことだ。",c:["what","that","which","how"],a:0,k:"強調構文の中に not A but B。B = what you do。"},
+    {q:"Only by working hard ___ succeed.",ja:"懸命に働くことによってのみ成功できる。",c:["can you","you can","can","you"],a:0,k:"<mark>Only + 副詞句</mark>が文頭で倒置:can you succeed。"},
+    {q:"What on ___ are you talking about?",ja:"いったい何の話をしているのですか。",c:["earth","land","world","ground"],a:0,k:"<mark>疑問詞 + on earth</mark>=「いったい全体」(疑問の強調)。= in the world。"},
+    {t:"s",ja:"彼女がそんなに親切だとは思ってもみなかった。",ans:["Little","did","I","think","that","she","was","so","kind."],k:"否定語 <mark>Little</mark> 文頭+倒置(did I think)。"},
+  ]},
+  agreement:{name:"名詞の数・一致",qs:[
+    {q:"A number of students ___ absent today.",ja:"多くの生徒が今日欠席している。",c:["are","is","was","has been"],a:0,k:"<mark>a number of 〜(多くの)は複数扱い</mark>⇔ the number of 〜(〜の数)は単数扱い。"},
+    {q:"Each of the boys ___ a bicycle.",ja:"少年たちはそれぞれ自転車を持っている。",c:["has","have","are having","were"],a:0,k:"<mark>each of + 複数名詞</mark>は単数扱い:has。"},
+    {q:"Ten years ___ a long time.",ja:"10年は長い時間だ。",c:["is","are","were","have been"],a:0,k:"時間・距離・金額などの<mark>まとまった数量は単数扱い</mark>。"},
+    {q:"Neither of them ___ the answer.",ja:"彼らのどちらも答えを知らない。",c:["knows","know","are knowing","have known"],a:0,k:"<mark>neither of 〜</mark>は原則単数扱い:knows。"},
+    {q:"The number of traffic accidents ___ increasing.",ja:"交通事故の件数が増えている。",c:["is","are","were","have been"],a:0,k:"the number of 〜 が主語=<mark>単数</mark>。"},
+    {q:"Mathematics ___ my favorite subject.",ja:"数学は私の好きな科目だ。",c:["is","are","were","have been"],a:0,k:"<mark>-ics で終わる学問名は単数扱い</mark>(mathematics, physics, economics 等)。"},
+    {q:"The police ___ looking for the suspect.",ja:"警察はその容疑者を捜している。",c:["are","is","was","has been"],a:0,k:"<mark>the police は複数扱い</mark>。"},
+    {q:"Two thirds of the students ___ from abroad.",ja:"生徒の3分の2は外国出身だ。",c:["are","is","was","has been"],a:0,k:"分数 of + <mark>複数名詞</mark>=複数扱い(of の後の名詞に一致)。"},
+    {q:"Every student in this class ___ English.",ja:"このクラスのどの生徒も英語を学ぶ。",c:["studies","study","are studying","have studied"],a:0,k:"<mark>every + 単数名詞</mark>は単数扱い:studies。"},
+    {q:"There ___ a lot of information on this site.",ja:"このサイトには多くの情報がある。",c:["is","are","were","have been"],a:0,k:"information は<mark>不可算</mark>=単数扱い:There is。"},
+    {q:"Both she and her sister ___ good at singing.",ja:"彼女も妹も歌がうまい。",c:["are","is","was","has been"],a:0,k:"<mark>both A and B</mark>は複数扱い。"},
+    {q:"A pair of scissors ___ on the desk.",ja:"はさみが1丁、机の上にある。",c:["is","are","were","have been"],a:0,k:"<mark>a pair of 〜</mark>が主語なら単数扱い(単位は a pair)。"},
+    {t:"s",ja:"そのニュースを聞いて驚いた人は少なくなかった。",ans:["Not","a","few","people","were","surprised","at","the","news."],k:"<mark>not a few</mark>=「少なからぬ」。people は複数扱いで were。"},
+  ]},
+  inanimate:{name:"無生物主語・名詞構文",qs:[
+    {q:"This medicine will ___ you feel better.",ja:"この薬を飲めば気分がよくなるだろう。",c:["make","let","get","have"],a:0,k:"<mark>無生物主語 + make + O + 原形</mark>=「(主語)のせいで/おかげでOは〜する」。"},
+    {q:"What ___ you to change your mind?",ja:"なぜ考えを変えたのですか。",c:["made","let","had","got"],a:0,k:"<mark>What made you do 〜?</mark>=「何があなたに〜させたのか」→「なぜ〜?」。無生物主語構文の典型。"},
+    {q:"A few minutes' walk ___ me to the station.",ja:"数分歩けば駅に着く。",c:["took","brought","led","carried"],a:2,k:"<mark>主語 + lead 人 to 場所</mark>=「(主語で)〜へ着く」。The road leads you to 〜 も同型。"},
+    {q:"His illness ___ him from attending the meeting.",ja:"病気のため彼は会議に出られなかった。",c:["prevented","protected","stopped to","kept to"],a:0,k:"<mark>無生物主語 + prevent 人 from doing</mark>=「(主語)のせいで人は〜できない」。"},
+    {q:"The heavy rain ___ us to cancel the trip.",ja:"大雨のせいで旅行を中止せざるを得なかった。",c:["forced","made","let","had"],a:0,k:"<mark>force 人 to do</mark>=「人にやむなく〜させる」。無生物主語で頻出。"},
+    {q:"Business ___ him to go to Osaka.",ja:"仕事で彼は大阪へ行くことになった。",c:["took","brought","led","made"],a:0,k:"<mark>take 人 to 場所</mark>=「(用事などで)人を〜へ行かせる」。"},
+    {q:"Ten minutes' drive ___ us to the airport.",ja:"車で10分行けば空港に着く。",c:["will take","will bring","will lead","will make"],a:0,k:"<mark>時間 + take 人 to 場所</mark>=「〜すれば…に着く/…かかる」。"},
+    {q:"Her kindness ___ everyone happy.",ja:"彼女の優しさが皆を幸せにした。",c:["made","let","had","got"],a:0,k:"抽象名詞主語 + make + O + 形容詞。「〜のおかげで皆が幸せになった」と訳し上げる。"},
+    {q:"The news ___ us of his safety.",ja:"その知らせで私たちは彼の無事を知った。",c:["informed","told","said","spoke"],a:0,k:"<mark>inform 人 of 事</mark>=「人に〜を知らせる」。無生物主語で「〜で(人は)…を知る」。"},
+    {q:"His careless driving ___ the accident.",ja:"彼の不注意な運転がその事故を引き起こした。",c:["caused","happened","occurred","brought"],a:0,k:"<mark>cause + O</mark>=「Oを引き起こす」。cause 人 to do の形も頻出。"},
+    {q:"On ___ , I found my keys in my pocket.",ja:"よく調べてみると、鍵はポケットの中にあった。",c:["examination","examine","examining it","examined"],a:0,k:"<mark>on + 名詞(名詞構文)</mark>=「〜すると」。on examination=「調べてみると」。"},
+    {t:"s",ja:"この写真を見ると学生時代を思い出す。",ans:["This","picture","reminds","me","of","my","school","days."],k:"<mark>無生物主語 + remind 人 of 〜</mark>=「これを見ると〜を思い出す」。"},
+  ]},
+  reportedspeech:{name:"話法・時制の一致",qs:[
+    {q:"She said that she ___ busy the next day.",ja:"彼女は翌日は忙しいと言った。",c:["would be","will be","is","has been"],a:0,k:"主節が過去→従属節も過去に(<mark>時制の一致</mark>)。will → would。tomorrow → the next day。"},
+    {q:"He told me that he ___ the book the day before.",ja:"彼は前日にその本を読んだと私に言った。",c:["had read","has read","reads","read"],a:0,k:"過去の発言よりさらに前=<mark>過去完了 had read</mark>。yesterday → the day before。"},
+    {q:"He asked me ___ I was free that evening.",ja:"彼はその晩ひまかと私に尋ねた。",c:["if","that","what","which"],a:0,k:"Yes/No 疑問文の間接話法は <mark>ask + 人 + if [whether]</mark>。"},
+    {q:"She asked me where I ___ .",ja:"彼女は私にどこに住んでいるのか尋ねた。",c:["lived","do live","did live","live"],a:0,k:"疑問詞のある間接疑問は<mark>平叙文の語順</mark>(疑問詞 + S + V)+時制の一致:where I lived。"},
+    {q:"He said, \"___ the door.\" → He told me to open the door.",ja:"「ドアを開けて」→ 彼はドアを開けるよう私に言った。",c:["Open","Opening","To open","Opened"],a:0,k:"命令文の間接話法は <mark>tell [ask] + 人 + to do</mark>。元の命令文は原形 Open。"},
+    {q:"The teacher said that the earth ___ around the sun.",ja:"先生は地球は太陽の周りを回っていると言った。",c:["goes","went","had gone","was going"],a:0,k:"<mark>不変の真理は時制の一致を受けず現在形</mark>のまま。"},
+    {q:"She suggested that we ___ a taxi.",ja:"彼女は私たちがタクシーに乗ることを提案した。",c:["take","took","had taken","would take"],a:0,k:"suggest の that 節=仮定法現在<mark>(should) + 原形</mark>。時制の一致を受けない。"},
+    {q:"He said he ___ come to the party.",ja:"彼はパーティーに来られないと言った。",c:["could not","cannot","can't","will not"],a:0,k:"can → <mark>could</mark>(時制の一致)。"},
+    {q:"John said to me, \"What a nice day it is!\" → John ___ what a nice day it was.",ja:"ジョンは「なんていい天気だ」と言った→ ジョンは感嘆した。",c:["exclaimed","said","told","asked"],a:0,k:"感嘆文の伝達動詞は <mark>exclaim / cry</mark>。"},
+    {q:"She asked him ___ he could help her.",ja:"彼女は彼に手伝ってもらえるか尋ねた。",c:["whether","that","what","which"],a:0,k:"Yes/No 疑問の間接話法=<mark>whether [if]</mark>。"},
+    {t:"s",ja:"彼は私に何時に来られるか尋ねた。",ans:["He","asked","me","what","time","I","could","come."],k:"間接疑問=<mark>疑問詞 + S + V</mark>の語順+時制の一致(can→could)。"},
+  ]},
+  article:{name:"冠詞",qs:[
+    {q:"I bought a book. ___ book was very interesting.",ja:"本を買った。その本はとても面白かった。",c:["The","A","One","This"],a:0,k:"一度出た名詞を指すときは<mark>定冠詞 the</mark>(特定)。初出は a。"},
+    {q:"She caught me by ___ arm.",ja:"彼女は私の腕をつかんだ。",c:["the","a","my","an"],a:0,k:"「動詞 + 人 + by the + 体の部分」=<mark>the</mark>を使う。my にしない。"},
+    {q:"He plays ___ piano very well.",ja:"彼はピアノをとても上手に弾く。",c:["the","a","/","an"],a:0,k:"<mark>play the + 楽器</mark>。スポーツは無冠詞(play tennis)。"},
+    {q:"We go to school by ___ bus.",ja:"私たちはバスで学校へ行く。",c:["/","a","the","an"],a:0,k:"<mark>by + 交通手段は無冠詞</mark>(by bus / by train / by car)。"},
+    {q:"___ rich are not always happy.",ja:"金持ちが必ずしも幸せとは限らない。",c:["The","A","/","Some"],a:0,k:"<mark>the + 形容詞</mark>=「〜な人々」(複数扱い)。the rich = rich people。"},
+    {q:"He goes to ___ bed at eleven every night.",ja:"彼は毎晩11時に寝る。",c:["/","a","the","an"],a:0,k:"go to bed(寝る)は<mark>無冠詞</mark>。本来の目的で使う場所(go to school / church)も無冠詞。"},
+    {q:"This medicine is sold by ___ bottle.",ja:"この薬は瓶単位で売られている。",c:["the","a","/","an"],a:0,k:"<mark>by the + 単位</mark>=「〜単位で」(by the hour / by the dozen)。"},
+    {q:"What ___ beautiful flower this is!",ja:"なんて美しい花だろう!",c:["a","the","/","an"],a:0,k:"感嘆文 What + <mark>a + 形容詞 + 名詞</mark>(可算単数)。beautiful は子音発音なので a。"},
+    {q:"He is ___ honest man.",ja:"彼は正直な人だ。",c:["an","a","the","/"],a:0,k:"honest は h が発音されず母音で始まる→<mark>an</mark>。つづりでなく発音で判断。"},
+    {q:"Please take ___ look at this picture.",ja:"この絵をちょっと見てください。",c:["a","the","/","an"],a:0,k:"<mark>take a look / have a rest</mark> など「動作」を表す a + 名詞。"},
+    {t:"s",ja:"彼は私の肩を軽くたたいた。",ans:["He","patted","me","on","the","shoulder."],k:"「動詞 + 人 + on the + 体の部分」。<mark>the</mark> を使うのが原則。"},
+  ]},
+  negation:{name:"否定表現",qs:[
+    {q:"___ of my parents is a teacher; both work at a bank.",ja:"両親のどちらも教師ではない。二人とも銀行員だ。",c:["Neither","Either","None","Both"],a:0,k:"2者の全否定は <mark>neither</mark>=「どちらも〜ない」。"},
+    {q:"Not all rich people ___ happy.",ja:"金持ちが皆幸せとは限らない。",c:["are","is","being","to be"],a:0,k:"<mark>not all 〜</mark>=部分否定「すべてが〜とは限らない」。動詞は複数扱い are。"},
+    {q:"I don't know ___ of the two he chose.",ja:"彼が2つのうちどちらを選んだか分からない。",c:["which","that","what","whether"],a:0,k:"2者の選択は which。全否定 neither とは別。"},
+    {q:"This book is ___ interesting nor useful.",ja:"この本は面白くも役に立ちもしない。",c:["neither","either","both","not"],a:0,k:"<mark>neither A nor B</mark>=「AでもBでもない」(両方否定)。"},
+    {q:"He is ___ means a fool.",ja:"彼は決して愚か者ではない。",c:["by no","in no","at no","for no"],a:0,k:"<mark>by no means</mark>=「決して〜ない」(強い全否定)。"},
+    {q:"The rich are not ___ happy.",ja:"金持ちが必ずしも幸せとは限らない。",c:["always","never","ever","seldom"],a:0,k:"<mark>not always</mark>=部分否定「必ずしも〜とは限らない」。not necessarily も同類。"},
+    {q:"There is ___ rule but has exceptions.",ja:"例外のない規則はない。",c:["no","not","none","never"],a:0,k:"<mark>no 〜 but …</mark>=「…しない〜はない」(二重否定=強い肯定)。but は否定の意味を含む関係代名詞。"},
+    {q:"I cannot thank you ___ much.",ja:"いくら感謝してもしきれない。",c:["too","so","very","that"],a:0,k:"<mark>cannot 〜 too …</mark>=「いくら〜してもしすぎることはない」。"},
+    {q:"He never comes ___ complaining about something.",ja:"彼は来ると必ず何か文句を言う。",c:["without","with","but","unless"],a:0,k:"<mark>never 〜 without doing</mark>=「〜すれば必ず…する」(二重否定)。"},
+    {q:"Few people, if ___ , can solve this problem.",ja:"たとえいるとしても、この問題を解ける人はほとんどいない。",c:["any","some","none","ever"],a:0,k:"<mark>few, if any</mark>=「たとえあってもごくわずか」。"},
+    {q:"___ do I imagine that he would betray me.",ja:"彼が私を裏切るとは夢にも思わない。",c:["Little","Few","Seldom","Rarely"],a:0,k:"否定的副詞 <mark>Little</mark> 文頭で倒置(do I imagine)。"},
+    {q:"He is anything ___ a gentleman.",ja:"彼は紳士どころではない。",c:["but","than","of","for"],a:0,k:"<mark>anything but 〜</mark>=「決して〜でない」(= far from)。"},
+    {t:"s",ja:"どちらの答えも正しくない。",ans:["Neither","of","the","answers","is","correct."],k:"<mark>neither of + 複数名詞</mark>は単数扱い(is)。2者の全否定。"},
+  ]},
+  groupprep:{name:"群前置詞・接続詞慣用",qs:[
+    {q:"As ___ as I know, he is honest.",ja:"私の知る限り、彼は正直だ。",c:["far","long","soon","much"],a:0,k:"<mark>as far as</mark>=程度・範囲「〜する限りでは」。"},
+    {q:"You may stay here as ___ as you keep quiet.",ja:"静かにしている限り、ここにいてよい。",c:["long","far","soon","much"],a:0,k:"<mark>as long as</mark>=条件「〜さえすれば・〜する限りは」。"},
+    {q:"In ___ of the bad weather, we went out.",ja:"悪天候にもかかわらず、私たちは出かけた。",c:["spite","case","front","place"],a:0,k:"<mark>in spite of 〜</mark>=「〜にもかかわらず」(= despite)。"},
+    {q:"He succeeded by ___ of hard work.",ja:"彼は努力によって成功した。",c:["means","way","dint","virtue"],a:0,k:"<mark>by means of 〜</mark>=「〜によって(手段)」。"},
+    {q:"___ to the heavy snow, the train was delayed.",ja:"大雪のため、列車が遅れた。",c:["Due","Because","Thanks","Owing to"],a:0,k:"<mark>due to + 名詞</mark>=「〜のために」。owing to も同義(owing to は前置詞句一語)。"},
+    {q:"He acted ___ accordance with the law.",ja:"彼は法律に従って行動した。",c:["in","on","at","by"],a:0,k:"<mark>in accordance with 〜</mark>=「〜に従って・一致して」。"},
+    {q:"___ for your help, I would have failed.",ja:"あなたの助けがなかったら、失敗していただろう。",c:["But","Except","Instead","Apart"],a:0,k:"<mark>but for 〜</mark>=「〜がなければ」(仮定法の if 節代用)。"},
+    {q:"With ___ to your question, I have no answer.",ja:"あなたの質問に関しては、答えがない。",c:["regard","regards","respect to","relation"],a:0,k:"<mark>with regard to 〜</mark>=「〜に関して」(= regarding / concerning)。"},
+    {q:"He is, so to ___ , a walking dictionary.",ja:"彼はいわば生き字引だ。",c:["speak","say","talk","tell"],a:0,k:"<mark>so to speak</mark>=「いわば」。独立不定詞の慣用句。"},
+    {q:"On ___ of illness, he was absent.",ja:"病気のため彼は欠席した。",c:["account","spite","case","means"],a:0,k:"<mark>on account of 〜</mark>=「〜の理由で」。"},
+    {q:"He came in ___ contact with many cultures.",ja:"彼は多くの文化と接触した。",c:["into","in","on","at"],a:0,k:"<mark>come into contact with 〜</mark>=「〜と接触する」。群動詞の慣用。"},
+    {q:"For the sake ___ your health, stop smoking.",ja:"健康のために禁煙しなさい。",c:["of","for","to","with"],a:0,k:"<mark>for the sake of 〜</mark>=「〜のために」。"},
+    {t:"s",ja:"彼女は年齢の割に若く見える。",ans:["She","looks","young","for","her","age."],k:"<mark>for + 名詞</mark>=「〜の割には」。for one's age で頻出。"},
+  ]},
+  ellipsis:{name:"省略・共通関係・語法総合",qs:[
+    {q:"You may go if you want ___ .",ja:"行きたければ行ってよい。",c:["to","/","go","for"],a:0,k:"<mark>代不定詞 to</mark>=前出の動詞句(to go)の反復を to だけで表す。want to (go) の go を省略。"},
+    {q:"He is taller than I ___ .",ja:"彼は私より背が高い。",c:["am","do","have","being"],a:0,k:"比較の後の<mark>省略</mark>:than I am (tall)。反復を避けて be動詞を残す。"},
+    {q:"When ___ young, I lived in Kyoto.",ja:"若い頃、私は京都に住んでいた。",c:["/","I","being","was"],a:0,k:"時・条件の副詞節で<mark>S + be の省略</mark>:When (I was) young。主節と主語が同じとき可。"},
+    {q:"Read ___ many books as you can.",ja:"できるだけ多くの本を読みなさい。",c:["as","so","too","very"],a:0,k:"<mark>as 〜 as one can</mark>=「できるだけ〜」。as many books as you can。"},
+    {q:"He speaks English as if he ___ an American.",ja:"彼はまるでアメリカ人のように英語を話す。",c:["were","is","was being","has been"],a:0,k:"<mark>as if + 仮定法過去</mark>。事実に反する比喩。"},
+    {q:"I would appreciate it if you ___ help me.",ja:"手伝っていただけるとありがたいのですが。",c:["could","can","would to","will"],a:0,k:"丁寧な依頼:<mark>I would appreciate it if you could 〜</mark>。形式目的語 it に注意。"},
+    {q:"It is time we ___ going.",ja:"そろそろ出発する時間だ。",c:["were","are","have been","will be"],a:0,k:"<mark>It is time + 仮定法過去</mark>=「もう〜する時間だ」。"},
+    {q:"Provided ___ you finish the work, you may go home.",ja:"仕事を終えさえすれば、帰ってよい。",c:["that","if","when","so"],a:0,k:"<mark>provided [providing] that 〜</mark>=「〜という条件で」(= if)。"},
+    {q:"He worked hard so ___ to pass the exam.",ja:"彼は試験に受かるように懸命に勉強した。",c:["as","that","for","to be"],a:0,k:"<mark>so as to do</mark>=「〜するために」(目的)。"},
+    {q:"Young ___ he is, he is very reliable.",ja:"彼は若いが、とても頼りになる。",c:["as","though","even","that"],a:0,k:"<mark>形容詞 + as + S + V</mark>=「〜だけれども」(譲歩の倒置)。= Though he is young。"},
+    {t:"s",ja:"できるだけ早くお返事ください。",ans:["Please","reply","as","soon","as","you","can."],k:"<mark>as soon as you can</mark>=「できるだけ早く」(= as soon as possible)。"},
+  ]},
+  advanced:{name:"難関頻出・識別問題",qs:[
+    {q:"He is the last person ___ such a thing.",ja:"彼は決してそんなことをするような人ではない。",c:["to do","doing","who does","done"],a:0,k:"<mark>the last 〜 to do</mark>=「最も〜しそうにない」。難関で頻出の反語的表現。"},
+    {q:"It was not ___ he took off his mask that I recognized him.",ja:"彼がマスクを外して初めて彼だと分かった。",c:["until","till when","since","after"],a:0,k:"<mark>It is not until 〜 that …</mark> の強調構文。「〜して初めて…」。"},
+    {q:"Such was his anger ___ he could not speak.",ja:"彼の怒りは大きく、口もきけないほどだった。",c:["that","as","which","what"],a:0,k:"<mark>Such + be動詞 + S + that …</mark>(倒置)=「Sは非常に〜なので…」。Such was 〜 that の形。"},
+    {q:"He would be the last man to ___ his friends.",ja:"彼は決して友人を裏切るような男ではない。",c:["betray","betraying","have betrayed","be betrayed"],a:0,k:"the last man to do=「決して〜しない人」。to の後は原形。"},
+    {q:"No sooner had she seen the dog ___ she ran away.",ja:"彼女は犬を見るやいなや逃げ出した。",c:["than","when","that","as"],a:0,k:"<mark>No sooner 〜 than …</mark>。no sooner には than が呼応(hardly 〜 when と混同注意)。"},
+    {q:"For all his wealth, he is ___ happy.",ja:"あれだけの富があるのに、彼は幸せではない。",c:["not","very","quite","so"],a:0,k:"<mark>for all 〜</mark>=「〜にもかかわらず」(= despite)。譲歩。"},
+    {q:"Much ___ I like her, I cannot marry her.",ja:"彼女がとても好きだが、結婚はできない。",c:["as","that","though","which"],a:0,k:"<mark>Much as S V</mark>=「非常に〜だけれども」(譲歩の as。動詞 like を強める much が前置)。"},
+    {q:"He cannot so much as ___ his own name.",ja:"彼は自分の名前さえ書けない。",c:["write","writing","to write","written"],a:0,k:"<mark>not so much as do</mark>=「〜さえしない」。so much as の後は原形。"},
+    {q:"There is no ___ but knows the fact.",ja:"その事実を知らない者はいない。",c:["one","body","man who","person that"],a:0,k:"<mark>no one but 〜</mark>の but は否定を含む関係代名詞=「〜しない者はいない」(二重否定)。"},
+    {q:"What with fatigue and ___ hunger, he fainted.",ja:"疲労と空腹とで、彼は気を失った。",c:["what with","with what","what for","for what"],a:0,k:"<mark>what with A and (what with) B</mark>=「AやらBやらで」(原因の列挙)。"},
+    {q:"He is above ___ such a mean thing.",ja:"彼はそんな卑劣なことをするような人ではない。",c:["doing","to do","done","do"],a:0,k:"<mark>be above doing</mark>=「〜するのを潔しとしない」。前置詞 above の後は動名詞。"},
+    {q:"To ___ matters worse, it began to snow.",ja:"さらに悪いことに、雪まで降り始めた。",c:["make","made","making","makes"],a:0,k:"<mark>to make matters worse</mark>=独立不定詞「さらに悪いことに」。"},
+    {q:"Little ___ that he was being watched.",ja:"彼は見張られているとは少しも知らなかった。",c:["did he know","he knew","he did know","knew he"],a:0,k:"否定副詞 Little 文頭で<mark>倒置</mark>:did he know。"},
+    {q:"He is, if ___ , a little too honest.",ja:"彼はどちらかと言えば正直すぎるくらいだ。",c:["anything","something","ever","any"],a:0,k:"<mark>if anything</mark>=「どちらかと言えば・むしろ」。"},
+    {q:"Try ___ he might, he could not solve it.",ja:"どんなに頑張っても、彼はそれを解けなかった。",c:["as","that","though","so"],a:0,k:"<mark>Try as S might</mark>=「どんなに〜しようとしても」(譲歩の as、動詞強調の倒置)。"},
+    {t:"s",ja:"彼が来るとすぐに会議が始まった。",ans:["No","sooner","had","he","come","than","the","meeting","began."],k:"<mark>No sooner had S 過去分詞 than …</mark>=「〜するやいなや…」。否定語文頭で倒置。"},
+  ]},
+  usagediscrim:{name:"動詞・名詞の識別(難関)",qs:[
+    {q:"The number of applicants ___ decreasing every year.",ja:"応募者数は毎年減少している。",c:["is","are","were","have been"],a:0,k:"the number of 〜=<mark>単数扱い</mark>。a number of(多くの)は複数扱い。主述の一致は難関頻出。"},
+    {q:"He suggested that the plan ___ changed.",ja:"彼はその計画を変更すべきだと提案した。",c:["be","is","was","being"],a:0,k:"suggest(提案)の that 節=<mark>(should) 原形</mark>=仮定法現在。受動なので be changed。"},
+    {q:"I'd rather you ___ tell anyone about this.",ja:"このことは誰にも言わないでほしい。",c:["didn't","don't","won't","haven't"],a:0,k:"<mark>would rather + S + 仮定法過去</mark>。否定は didn't。"},
+    {q:"So ___ was the fog that we couldn't see ahead.",ja:"霧がとても濃くて前が見えなかった。",c:["thick","thickly","thickness","thicker"],a:0,k:"<mark>So + 形容詞 + be動詞 + S + that</mark>(倒置)。補語なので形容詞 thick。"},
+    {q:"He has three times as many books ___ I do.",ja:"彼は私の3倍の本を持っている。",c:["as","than","that","which"],a:0,k:"倍数 + <mark>as many 〜 as</mark>。than にしない引っかけ。"},
+    {q:"Not only ___ he play the piano, but he also sings.",ja:"彼はピアノを弾くだけでなく歌も歌う。",c:["does","do","is","has"],a:0,k:"<mark>Not only</mark> 文頭で倒置:does he play。一般動詞なので does。"},
+    {q:"The data ___ that the theory is correct.",ja:"そのデータは理論が正しいことを示している。",c:["suggest","suggests to","is suggesting to","suggested about"],a:0,k:"data は複数扱いが原則(suggest)。ただし他動詞なので前置詞不要。suggest の語法+一致の複合。"},
+    {q:"Scarcely had he arrived ___ he was called back.",ja:"彼は着くやいなや呼び戻された。",c:["when","than","that","as"],a:0,k:"<mark>Scarcely had S 過去分詞 when …</mark>=「〜するやいなや」。scarcely/hardly には when が呼応。"},
+    {q:"He objected to my ___ the plan without asking him.",ja:"彼に尋ねずに計画を変えたことに彼は反対した。",c:["changing","change","changed","have changed"],a:0,k:"object to の to は前置詞=<mark>動名詞</mark>。意味上の主語は所有格 my。"},
+    {q:"There is little, if ___ , hope of his recovery.",ja:"彼の回復の望みは、あってもごくわずかだ。",c:["any","some","ever","many"],a:0,k:"<mark>little, if any</mark>=「たとえあってもごくわずか」。不可算に little、可算に few。"},
+    {q:"He did nothing but ___ all day.",ja:"彼は一日中寝てばかりいた。",c:["sleep","sleeping","to sleep","slept"],a:0,k:"<mark>do nothing but + 原形</mark>=「〜してばかりいる」。but の後は原形不定詞。"},
+    {q:"I cannot but ___ at his joke.",ja:"彼の冗談に笑わずにはいられない。",c:["laugh","laughing","to laugh","laughed"],a:0,k:"<mark>cannot but + 原形</mark>=「〜せずにはいられない」(= cannot help doing)。"},
+    {t:"s",ja:"彼が正直なのは言うまでもない。",ans:["It","is","needless","to","say","that","he","is","honest."],k:"<mark>needless to say</mark>=「言うまでもなく」。= It goes without saying that 〜。"},
+  ]},
+  conversation:{name:"会話表現",qs:[
+    {q:"___ do you say to taking a walk in the park?",ja:"公園を散歩しませんか。",c:["How","What","Why","Where"],a:1,k:"<mark>What do you say to doing?</mark>=「〜しませんか」(提案)。to は前置詞なので動名詞。How about doing? と同意。"},
+    {q:"\"Would you mind closing the window?\" \"___ \"",ja:"「窓を閉めていただけますか」「ええ、いいですよ」",c:["Yes, I do.","Not at all.","Yes, please.","No, thank you."],a:1,k:"mind=「嫌がる」なので、承諾は<mark>否定で答える</mark>:Not at all. / Certainly not. / No problem.。"},
+    {q:"___ come you didn't tell me the truth?",ja:"どうして本当のことを言ってくれなかったの?",c:["What","How","Why","When"],a:1,k:"<mark>How come + S + V?</mark>=「どうして〜?」。疑問文の語順にならない点が Why 〜? との違い。"},
+    {q:"\"Shall we eat out tonight?\" \"___ \"",ja:"「今夜外食しない?」「そうしよう」",c:["Yes, let's.","Yes, we shall.","No, we do.","So do I."],a:0,k:"Shall we 〜? への承諾は <mark>Yes, let's.</mark> 断るなら No, let's not.。"},
+    {q:"Could you do me a ___ ? — Sure. What is it?",ja:"お願いがあるのですが。",c:["help","favor","kindness","hand"],a:1,k:"<mark>do 人 a favor</mark>=「頼みを聞く」。May I ask you a favor? も頻出。"},
+    {q:"\"I'm sorry I'm late.\" \"___ . The meeting hasn't started yet.\"",ja:"「遅れてすみません」「気にしないで。まだ始まってないよ」",c:["Never mind","You're welcome","That's right","Here you are"],a:0,k:"謝罪への応答は <mark>Never mind. / No problem. / Don't worry about it.</mark>。You're welcome はお礼への返答。"},
+    {q:"\"Thank you so much for your help.\" \"___ \"",ja:"「手伝ってくれて本当にありがとう」「どういたしまして」",c:["My pleasure.","Never mind.","That's too bad.","I'm afraid so."],a:0,k:"お礼への応答:<mark>My pleasure. / You're welcome. / Not at all. / Don't mention it.</mark>"},
+    {q:"\"How would you like your steak?\" \"___ \"",ja:"「ステーキの焼き加減はいかがなさいますか」「ミディアムでお願いします」",c:["Medium, please.","Yes, I like it.","By credit card.","It's on me."],a:0,k:"<mark>How would you like 〜?</mark>=(調理法・方法を尋ねて)「どのように〜しますか」。レストランの定番表現。"},
+    {q:"\"Hello. May I speak to Mr. Sato?\" \"___ \"",ja:"「もしもし、佐藤さんをお願いします」「私です」",c:["Speaking.","I'm hearing.","He is me.","You may talk."],a:0,k:"電話で「私です」= <mark>Speaking. / This is he [she].</mark> 電話表現は毎年どこかで出る。"},
+    {q:"\"What does your father do?\" \"___ \"",ja:"「お父さんのご職業は?」「教師です」",c:["He's a teacher.","He's watching TV.","He does it well.","He's my father."],a:0,k:"<mark>What do you do?</mark>=職業を尋ねる表現(= What's your job?)。現在進行形との混同に注意。"},
+    {q:"\"I have a terrible headache today.\" \"___ \"",ja:"「今日はひどい頭痛がするんだ」「それはお気の毒に」",c:["That's too bad.","You're welcome.","Good for you.","Help yourself."],a:0,k:"<mark>That's too bad. / I'm sorry to hear that.</mark>=同情の応答。Good for you. は称賛。"},
+    {q:"\"Shall I carry your bag?\" \"___ \"",ja:"「かばんをお持ちしましょうか」「ええ、お願いします」",c:["Yes, please.","Yes, I shall.","No, I won't.","Yes, you carry."],a:0,k:"Shall I 〜?(申し出)への応答は <mark>Yes, please. / No, thank you.</mark>"},
+    {q:"\"Can I see your passport?\" \"Sure. ___ \"",ja:"「パスポートを拝見できますか」「はい、どうぞ」",c:["Here you are.","There you go away.","You are here.","Here am I."],a:0,k:"物を手渡すときの「はい、どうぞ」= <mark>Here you are. / Here it is. / Here you go.</mark>"},
+    {q:"Let me pay for lunch today. It's ___ me.",ja:"今日の昼食は私に払わせて。私のおごりだよ。",c:["on","for","by","at"],a:0,k:"<mark>It's on me.</mark>=「私のおごりだ」。This is on the house.=「店のおごり」も一緒に覚える。"},
+    {q:"\"Do you mind if I sit here?\" \"___ Go ahead.\"",ja:"「ここに座ってもいいですか」「もちろん、どうぞ」",c:["Of course not.","Yes, of course.","That's right.","Never."],a:0,k:"Do you mind if 〜?(〜してもいい?)への承諾は<mark>否定</mark>:Of course not. / No, not at all.。Go ahead が承諾を裏づける。"},
+    {q:"\"How's it going?\" \"___ \"",ja:"「調子はどう?」「まあまあだよ」",c:["Not bad.","It goes there.","By bus.","I'm going."],a:0,k:"<mark>How's it going? / How are you doing?</mark>=「調子はどう?」への応答は Not bad. / Pretty good. など。"},
+    {q:"\"I'm afraid I have to go now.\" \"___ \"",ja:"「そろそろ失礼しなければ」「残念ですが、また会いましょう」",c:["That's too bad. See you.","You're welcome.","Here you are.","Not at all."],a:0,k:"別れ際の定型。<mark>I'm afraid</mark>=「残念ながら」と丁寧に切り出す表現。"},
+    {q:"\"Would you like some more coffee?\" \"___ I'm fine.\"",ja:"「コーヒーのおかわりはいかがですか」「いいえ、結構です。もう十分です」",c:["No, thank you.","Yes, I don't.","Never mind.","Help yourself."],a:0,k:"勧めを断る丁寧表現は <mark>No, thank you. / I'm fine, thanks.</mark>"},
+    {q:"\"Can you make it at seven?\" \"Sure, ___ works for me.\"",ja:"「7時で都合つく?」「うん、それで大丈夫だよ」",c:["that","it","this","here"],a:0,k:"<mark>make it</mark>=都合がつく・間に合う。<mark>that works for me</mark>=「それで都合がいい」。"},
+    {q:"\"May I take a message?\" \"___ \"",ja:"「ご伝言を承りましょうか」「いいえ、結構です。また掛け直します」",c:["No, thanks. I'll call back.","Yes, you take it.","Speaking.","Hold the line."],a:0,k:"電話表現。take a message=伝言を預かる。call back=掛け直す。"},
+    {q:"\"What's wrong with you?\" \"___ \"",ja:"「どうしたの?」「頭が痛いんだ」",c:["I have a headache.","I'm fine, thanks.","Here you are.","That's all right."],a:0,k:"<mark>What's wrong (with you)?</mark>=「どうしたの?」(不調・問題を尋ねる)。"},
+    {q:"\"Why don't we go out for dinner?\" \"___ \"",ja:"「夕食に出かけない?」「いいね、そうしよう」",c:["Sounds good.","No, I don't.","You're welcome.","Never mind."],a:0,k:"<mark>Why don't we 〜?</mark>=勧誘。応答は Sounds good. / That sounds nice. など。"},
+    {q:"\"I'm afraid I can't make it tonight.\" \"___ \"",ja:"「今夜は都合がつかないんだ」「わかった、また今度ね」",c:["That's OK. Maybe another time.","You're welcome.","Here you are.","Speaking."],a:0,k:"make it=都合がつく・間に合う。断りへの受け答え。"},
+    {q:"\"Could you tell me the way to the station?\" \"___ \"",ja:"「駅への道を教えてもらえますか」「いいですよ。まっすぐ行ってください」",c:["Sure. Go straight ahead.","Yes, I could.","No problem to you.","Speaking."],a:0,k:"道案内の定型。Could you tell me the way to 〜? への応答。"},
+    {t:"s",ja:"仕事のあと一杯飲みに行くのはどうですか。",ans:["How","about","going","for","a","drink","after","work?"],k:"<mark>How about doing?</mark>=「〜するのはどう?」。about は前置詞なので動名詞。"},
+  ]},
+};
+
+/* ============ STORAGE ============ */
+const KEY="eibunpou_v2";
+let mem={stats:{},wrong:[]};   // fallback
+let persistent=true;
+function load(){
+  try{const raw=localStorage.getItem(KEY);if(raw)mem=JSON.parse(raw);}
+  catch(e){persistent=false;}
+}
+function save(){
+  if(!persistent)return;
+  try{localStorage.setItem(KEY,JSON.stringify(mem));}catch(e){persistent=false;}
+}
+
+/* ============ HELPERS ============ */
+const $=id=>document.getElementById(id);
+const views=["home","quiz","resultView"];
+function show(v){views.forEach(x=>$(x).classList.toggle("hidden",x!==v));window.scrollTo(0,0);}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function qid(ref){return ref.cat+"-"+ref.idx;}
+function qOf(ref){return BANK[ref.cat].qs[ref.idx];}
+function allRefs(){const o=[];Object.keys(BANK).forEach(cat=>BANK[cat].qs.forEach((_,i)=>o.push({cat,idx:i})));return o;}
+const QUIZ_SIZE=10, JITSU_SIZE=15;
+
+/* ============ HOME ============ */
+function mastery(cat){
+  const qs=BANK[cat].qs;
+  let done=0;
+  qs.forEach((_,i)=>{const s=mem.stats[cat+"-"+i];if(s&&s.c>0)done++;});
+  return Math.round(done/qs.length*100);
+}
+function renderHome(){
+  const box=$("unitList");box.innerHTML="";
+  Object.keys(BANK).forEach((cat,i)=>{
+    const b=BANK[cat],m=mastery(cat);
+    const btn=document.createElement("button");
+    btn.className="unit";btn.type="button";
+    btn.innerHTML=`<div class="row1"><span><span class="num">UNIT ${String(i+1).padStart(2,"0")}</span> <b>${b.name}</b></span><span class="cnt">${b.qs.length}問</span></div>
+      <div class="bar"><i style="width:${m}%"></i></div><div class="pct">習熟度 ${m}%</div>`;
+    btn.onclick=()=>{
+      const refs=shuffle(b.qs.map((_,idx)=>({cat,idx}))).slice(0,QUIZ_SIZE);
+      startSession(b.name+" 小テスト",refs);
+    };
+    box.appendChild(btn);
+  });
+  $("fukushuCnt").textContent=`間違えた問題 ${mem.wrong.length}問`;
+  $("btnFukushu").disabled=!mem.wrong.length;
+  $("totalQ").textContent=allRefs().length;
+  $("storeNote").textContent=persistent?"成績はこの端末(ブラウザ)に保存されます。":"※このプレビュー環境では保存が無効です。ファイルをブラウザで直接開くと成績が保存されます。";
+}
+$("btnJitsuryoku").onclick=()=>startSession("実力テスト",shuffle(allRefs()).slice(0,JITSU_SIZE));
+$("btnFukushu").onclick=()=>{
+  const refs=mem.wrong.map(id=>{const[cat,idx]=id.split("-");return{cat,idx:+idx};});
+  startSession("弱点復習",shuffle(refs).slice(0,QUIZ_SIZE));
+};
+
+/* ============ QUIZ ============ */
+let session=null;
+function startSession(title,list){session={title,list,pos:0,correct:0,wrong:[]};show("quiz");renderQ();}
+
+function recordResult(ref,ok){
+  const id=qid(ref);
+  const s=mem.stats[id]||(mem.stats[id]={c:0,w:0});
+  if(ok){s.c++;const k=mem.wrong.indexOf(id);if(k>-1)mem.wrong.splice(k,1);}
+  else{s.w++;if(!mem.wrong.includes(id))mem.wrong.push(id);session.wrong.push(ref);}
+  save();
+}
+function drawGrade(ok){
+  $("gradeMark").innerHTML=ok
+    ?`<svg viewBox="0 0 100 100" aria-label="正解"><circle class="stroke" cx="50" cy="50" r="38"/></svg>`
+    :`<svg viewBox="0 0 100 100" aria-label="不正解"><path class="stroke" d="M25 60 L45 78 L80 22"/></svg>`;
+}
+function showKaisetsu(html){const kb=$("qKaisetsu");kb.innerHTML=html;kb.classList.remove("hidden");}
+function showNext(){
+  const nx=$("btnNext");
+  nx.textContent=(session.pos+1<session.list.length)?"次の問題へ":"採点結果を見る";
+  nx.classList.remove("hidden");nx.focus();
+}
+
+function renderQ(){
+  const{title,list,pos}=session;
+  const ref=list[pos],q=qOf(ref);
+  $("quizCat").textContent=title;
+  $("quizProg").textContent=`${pos+1} / ${list.length}`;
+  $("qNum").textContent=`問${pos+1} 〔${BANK[ref.cat].name}${q.t==="s"?"・整序":""}〕`;
+  $("gradeMark").innerHTML="";
+  $("qKaisetsu").classList.add("hidden");
+  $("btnNext").classList.add("hidden");
+  if(q.t==="s")renderSort(q);else renderMC(q,ref);
+}
+
+/* --- 4択 --- */
+function renderMC(q,ref){
+  $("sortArea").classList.add("hidden");
+  $("qChoices").classList.remove("hidden");
+  $("qStem").innerHTML=q.q.replace("___",'<span class="blank">(  )</span>')+`<span class="ja">${q.ja}</span>`;
+  const box=$("qChoices");box.innerHTML="";
+  const marks=["ア","イ","ウ","エ"];
+  q.c.forEach((c,i)=>{
+    const btn=document.createElement("button");
+    btn.className="choice";btn.type="button";
+    btn.innerHTML=`<span class="mark">${marks[i]}</span><span>${c}</span>`;
+    btn.onclick=()=>{
+      const btns=[...box.children];btns.forEach(b=>b.disabled=true);
+      const ok=i===q.a;
+      btns[q.a].classList.add("correct");
+      btns.forEach((b,j)=>{if(j!==q.a&&j!==i)b.classList.add("dim");});
+      if(!ok)btns[i].classList.add("wrongpick");
+      if(ok)session.correct++;
+      recordResult(ref,ok);drawGrade(ok);
+      showKaisetsu(`<span class="label">解 説</span><p class="ans">正解:${marks[q.a]} ${q.c[q.a]}</p><p>${q.k}</p>`);
+      showNext();
+    };
+    box.appendChild(btn);
+  });
+}
+
+/* --- 整序 --- */
+let sortState=null;
+function renderSort(q){
+  $("qChoices").classList.add("hidden");
+  $("sortArea").classList.remove("hidden");
+  $("qStem").innerHTML=`次の語句を並べかえて英文を完成させよ。<span class="ja">${q.ja}</span>`;
+  sortState={q,picked:[],pool:shuffle(q.ans.map((w,i)=>({w,i})))};
+  paintSort();
+  $("sortCheck").disabled=false;
+}
+function paintSort(){
+  const slot=$("sortSlot"),pool=$("sortPool");
+  slot.innerHTML="";pool.innerHTML="";
+  sortState.picked.forEach((item,pi)=>{
+    const c=document.createElement("button");c.type="button";c.className="chip";c.textContent=item.w;
+    c.onclick=()=>{sortState.picked.splice(pi,1);sortState.pool.push(item);paintSort();};
+    slot.appendChild(c);
+  });
+  sortState.pool.forEach((item,pi)=>{
+    const c=document.createElement("button");c.type="button";c.className="chip";c.textContent=item.w;
+    c.onclick=()=>{sortState.pool.splice(pi,1);sortState.picked.push(item);paintSort();};
+    pool.appendChild(c);
+  });
+}
+$("sortReset").onclick=()=>{if(!sortState)return;sortState.pool=shuffle([...sortState.pool,...sortState.picked]);sortState.picked=[];paintSort();};
+$("sortCheck").onclick=()=>{
+  if(!sortState)return;
+  const{q}=sortState;
+  const ref=session.list[session.pos];
+  const answer=sortState.picked.map(x=>x.w).join(" ");
+  const correct=q.ans.join(" ");
+  const ok=answer===correct;
+  if(ok)session.correct++;
+  recordResult(ref,ok);drawGrade(ok);
+  $("sortSlot").classList.add("done");
+  $("sortCheck").disabled=true;
+  showKaisetsu(`<span class="label">解 説</span><p class="ans">正解:${correct}</p>${ok?"":`<p>あなたの答え:${answer||"(未回答)"}</p>`}<p>${q.k}</p>`);
+  showNext();
+};
+
+$("btnNext").onclick=()=>{
+  $("sortSlot").classList.remove("done");
+  session.pos++;
+  if(session.pos<session.list.length)renderQ();else renderResult();
+};
+$("btnQuit").onclick=()=>{renderHome();show("home");};
+
+/* ============ RESULT ============ */
+function renderResult(){
+  const{list,correct,wrong}=session;
+  $("scoreNum").textContent=correct;
+  $("scoreTotal").textContent=list.length;
+  const rate=correct/list.length;
+  $("scoreMsg").textContent=
+    rate===1?"全問正解。この範囲は仕上がっている。":
+    rate>=.8?"合格圏。間違えた問題だけ潰せば完成。":
+    rate>=.5?"基礎はある。解説を読み込んで反復を。":
+             "要強化。弱点復習モードで繰り返そう。";
+  const wl=$("wrongList"),wi=$("wrongItems");
+  if(wrong.length){
+    wi.innerHTML=wrong.map(ref=>{
+      const q=qOf(ref);
+      const stem=q.t==="s"?`(整序)${q.ja}`:q.q.replace("___","( )");
+      const ans=q.t==="s"?q.ans.join(" "):q.c[q.a];
+      return `<div class="item"><b>〔${BANK[ref.cat].name}〕</b> ${stem} → <b>${ans}</b></div>`;
+    }).join("");
+    wl.classList.remove("hidden");$("btnRetryWrong").classList.remove("hidden");
+  }else{wl.classList.add("hidden");$("btnRetryWrong").classList.add("hidden");}
+  show("resultView");
+}
+$("btnHome").onclick=()=>{renderHome();show("home");};
+$("btnRetryWrong").onclick=()=>startSession("間違えた問題の復習",shuffle([...session.wrong]));
+
+/* ============ INIT ============ */
+(function(){
+  const d=new Date();
+  $("today").textContent=`${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日`;
+  load();renderHome();
+})();
+</script>
+</body>
+</html>
