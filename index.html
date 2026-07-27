@@ -845,6 +845,39 @@ function qid(ref){return ref.cat+"-"+ref.idx;}
 function qOf(ref){return BANK[ref.cat].qs[ref.idx];}
 function allRefs(){const o=[];Object.keys(BANK).forEach(cat=>BANK[cat].qs.forEach((_,i)=>o.push({cat,idx:i})));return o;}
 const QUIZ_SIZE=10, JITSU_SIZE=15;
+function unitN(total){return total<=14?Math.max(6,Math.round(total*0.7)):QUIZ_SIZE;}
+/* ===== 出題の選択:直近に出た問題を避け、弱点をやや優先しつつ強めにランダム化 ===== */
+function pickQuestions(pool,n,spread){
+  const turn=mem.turn||0, last=mem.last||{}, wrongSet=new Set(mem.wrong);
+  const scored=pool.map(r=>{
+    const id=qid(r);
+    const age=(id in last)?(turn-last[id]):99;   // 未出題は最優先
+    let s=Math.min(age,12)*1.2;                  // 久しぶりの問題ほど出やすい
+    if(wrongSet.has(id))s+=5;                    // 弱点は優先(ただし独占させない)
+    s+=Math.random()*9;                          // 毎回変わる大きめのゆらぎ
+    return {r,s,cat:r.cat};
+  }).sort((a,b)=>b.s-a.s);
+  const out=[];
+  if(spread){
+    const cats=new Set(pool.map(r=>r.cat)).size;
+    const cap=Math.max(1,Math.ceil(n/Math.min(cats,n)));
+    const per={};
+    for(const x of scored){
+      if(out.length>=n)break;
+      per[x.cat]=per[x.cat]||0;
+      if(per[x.cat]>=cap)continue;
+      per[x.cat]++;out.push(x.r);
+    }
+  }
+  for(const x of scored){if(out.length>=n)break;if(out.indexOf(x.r)<0)out.push(x.r);}
+  return shuffle(out);
+}
+function markServed(list){
+  mem.turn=(mem.turn||0)+1;
+  mem.last=mem.last||{};
+  list.forEach(r=>{if(r&&r.cat!==undefined)mem.last[qid(r)]=mem.turn;});
+  save();
+}
 
 /* ============ HOME ============ */
 function mastery(cat){
@@ -862,7 +895,7 @@ function renderHome(){
     btn.innerHTML=`<div class="row1"><span><span class="num">UNIT ${String(i+1).padStart(2,"0")}</span> <b>${b.name}</b></span><span class="cnt">${b.qs.length}問</span></div>
       <div class="bar"><i style="width:${m}%"></i></div><div class="pct">習熟度 ${m}%</div>`;
     btn.onclick=()=>{
-      const refs=shuffle(b.qs.map((_,idx)=>({cat,idx}))).slice(0,QUIZ_SIZE);
+      const refs=pickQuestions(b.qs.map((_,idx)=>({cat,idx})),unitN(b.qs.length),false);
       startSession(b.name+" 小テスト",refs);
     };
     box.appendChild(btn);
@@ -872,15 +905,15 @@ function renderHome(){
   $("totalQ").textContent=allRefs().length;
   $("storeNote").textContent=persistent?"成績はこの端末(ブラウザ)に保存されます。":"※このプレビュー環境では保存が無効です。ファイルをブラウザで直接開くと成績が保存されます。";
 }
-$("btnJitsuryoku").onclick=()=>startSession("実力テスト",shuffle(allRefs()).slice(0,JITSU_SIZE));
+$("btnJitsuryoku").onclick=()=>startSession("実力テスト",pickQuestions(allRefs(),JITSU_SIZE,true));
 $("btnFukushu").onclick=()=>{
   const refs=mem.wrong.map(id=>{const[cat,idx]=id.split("-");return{cat,idx:+idx};});
-  startSession("弱点復習",shuffle(refs).slice(0,QUIZ_SIZE));
+  startSession("弱点復習",pickQuestions(refs,QUIZ_SIZE,false));
 };
 
 /* ============ QUIZ ============ */
 let session=null;
-function startSession(title,list){session={title,list,pos:0,correct:0,wrong:[]};show("quiz");renderQ();}
+function startSession(title,list){markServed(list);session={title,list,pos:0,correct:0,wrong:[]};show("quiz");renderQ();}
 
 function recordResult(ref,ok){
   const id=qid(ref);
@@ -920,19 +953,21 @@ function renderMC(q,ref){
   $("qStem").innerHTML=q.q.replace("___",'<span class="blank">(  )</span>')+`<span class="ja">${q.ja}</span>`;
   const box=$("qChoices");box.innerHTML="";
   const marks=["ア","イ","ウ","エ"];
-  q.c.forEach((c,i)=>{
+  const order=shuffle(q.c.map((_,i)=>i));
+  const ansPos=order.indexOf(q.a);
+  order.forEach((origIdx,pos)=>{
     const btn=document.createElement("button");
     btn.className="choice";btn.type="button";
-    btn.innerHTML=`<span class="mark">${marks[i]}</span><span>${c}</span>`;
+    btn.innerHTML=`<span class="mark">${marks[pos]}</span><span>${q.c[origIdx]}</span>`;
     btn.onclick=()=>{
       const btns=[...box.children];btns.forEach(b=>b.disabled=true);
-      const ok=i===q.a;
-      btns[q.a].classList.add("correct");
-      btns.forEach((b,j)=>{if(j!==q.a&&j!==i)b.classList.add("dim");});
-      if(!ok)btns[i].classList.add("wrongpick");
+      const ok=origIdx===q.a;
+      btns[ansPos].classList.add("correct");
+      btns.forEach((b,j)=>{if(j!==ansPos&&j!==pos)b.classList.add("dim");});
+      if(!ok)btns[pos].classList.add("wrongpick");
       if(ok)session.correct++;
       recordResult(ref,ok);drawGrade(ok);
-      showKaisetsu(`<span class="label">解 説</span><p class="ans">正解:${marks[q.a]} ${q.c[q.a]}</p><p>${q.k}</p>`);
+      showKaisetsu(`<span class="label">解 説</span><p class="ans">正解:${marks[ansPos]} ${q.c[q.a]}</p><p>${q.k}</p>`);
       showNext();
     };
     box.appendChild(btn);
